@@ -23,7 +23,7 @@ Open the [Hugging Face Space](https://huggingface.co/spaces/AyaBataineh/continuu
 
 ## Submission package and model files
 
-The AI447 upload limit is 20 MB. The course package therefore contains the technical report (Word), `README.txt`, and the source code: the notebooks, saved results and the Studio application code. The three trained model files (about 503 MB) and two sample videos (about 218 MB) are stored with Git LFS in this repository, under `DEMO/weights` and `DEMO/samples`. A backup copy is on Google Drive: [PASTE DRIVE LINK HERE]. The hosted application needs none of these files.
+The AI447 upload limit is 20 MB. The course package therefore contains the technical report (Word), `README.txt`, and the source code: the notebooks, saved results and the Studio application code. The three trained model files (about 503 MB) and two sample videos (about 218 MB) are stored with Git LFS in this repository, under `DEMO/weights` and `DEMO/samples`. A backup copy of the three model files is on Google Drive: https://drive.google.com/drive/folders/1n5s5DhuiSsLMucZ6Mf_b6Bq2t98smPSQ?usp=sharing. The hosted application needs none of these files.
 
 ## Run Studio on a new photo or video
 
