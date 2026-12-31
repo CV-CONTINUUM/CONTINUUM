@@ -1,0 +1,11 @@
+{
+  "source": "04 completion receipt, also retained in 04B provenance. Local directory removed.",
+  "source_receipt_sha256": "67e7a7108dc3d03a71194139c7bc1a552c1c95b371561d352eef2b2d3d38bcbc",
+  "fields": {
+    "file": "primary_locked_review.zip",
+    "primary": "22538859761d39406141266da02e3b30172713a255f0b6c06710027403c412bf",
+    "record": "16110648aceb94adb2740ec713288f0d2af510a002d5ddb4d5bc142fd7b11b2e",
+    "sha256": "495f41c786d9610bad73761e513a114f0bf8b9675fc282b1d25bedda6a6df6cc"
+  },
+  "executed_notebook_output_without_path": "Verified joint review primary_locked_review.zip · 495f41c786d9610bad73761e513a114f0bf8b9675fc282b1d25bedda6a6df6cc"
+}

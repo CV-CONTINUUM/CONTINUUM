@@ -1,0 +1,30 @@
+record_id,evidence,location,sha256
+N77,Initial pilot and gap,"Code cells 1–11 (pilot), especially 2, 4 and 7–11",19fc2a9c6d8687fdb5722a2097fcac9aaea48addc4afba0d4dd7429cc09585ff
+N76,SSDLite diagnostics and YOLO11n reference,"Additional code cells 12–19 (SSDLite baseline 12 and 14, YOLO11n baseline 16)",7ba9e71fbeae0fc8e9cbf9ea25aa5f576981befaea0d469906d0a85b2e6f10a7
+N78,Label comparison,"Code cells 2–6 (environment and data), 7–8 (scoring and settings), 9–10 (results), 11 (decision)",da766b33676b0183591d0801f3b2f15d185016fd1e7033c4943218c385a959e2
+N82,Early three-model comparison,"Code cells 3, 12",1da9bdc42f083f91c3f4d56e48cd16e0262e8f841842a840cb35d86164f19086
+N80,Pretrained screen,"Code cells 2–3 (protocol and data), 6 (model rows and probes), 7 (summary, gates and decision)",0bfd9045f30b93c5f52b1c037c802276c9c6edafa8c66b7b4a0329c171a335ec
+benchmark_results.csv,01c full-precision detector results,"Original CSV, four models on camera 13 (N80 code cell 6)",2f96463135954e89d4f569aae374fcb70213f6ef69dd18e096576910ad63a2aa
+N60,Six-model screen,"Code cells 2–3 (settings), 5 (sample), 12 (six fresh fits), 13 (960 px probes), 15–17 (decision, figures, repeat flag)",692dc038a77b448c14ba317ae784454648a17c6df4085cfb04481026c4b27177
+01d/review.zip,Six-model exports from N60,"Original review.zip, 29 entries. Public extracts and field notes in results/history/01d and the 01d source map.",8e634aa7d6cce00d606d1b6029f0c6523dc16f060b4946075b0e29ddb87ee51c
+N25,Replay reader assertion,Code cells 18,fa3d54eb66ce35389ca55fc9575a969fced9be2c8f1cd31a7eb46f7d6c125af2
+N26,Correctly paired replay check,Code cells 4,81c6321e4a9210a8727bda77293350b9d939546f17a22a5678873581b22f8060
+size_curve_review.zip,Y3 subset runs,All 24 entries CRC-checked. See 02C source map.,de400d8587c404a40eeb632d7b7f06cbde0d16f383289f779ed34215df828d1d
+02A4_review.zip,Three-epoch scaling,All 43 listed checksums verified. See 02A.4 source map.,04c359aac0956048c23d702b0547eb7f68246a2a756e642fe68634137a11f47f
+02A5_Y3_Y11_review.zip,Cross-camera means,All 42 listed checksums verified. See 02A.5 source map.,8aa239cfe7ed08cb982a33ae050d0d3db14ba1f192f51a33bd272d6b3f9bd8de
+tracking_review.zip,Y3 ranking and gap methods,"clean_ranking.csv, summary.csv",bf3023d94c4f9df7b53ec90dc3adf339ee8e1e6fa48980c6a0a30c3234df579a
+secondary_review.zip,Secondary Y11 validation,"clean_tracking.json, eligible_screen.csv, pretest_fields.json, inventory.json (paths omitted)",52ee63da685bcca7ca1030385d4c05d324cee687f51da9732517d396f052dea6
+formal_b2_speed_check.zip,Speed comparison,kalman_minus_v2.csv,3617bebb36393c67c671a66ebfab246cb5f2522fdb8e3e0c3434bb87c90c1144
+count_reliability_review.zip,Counting and time matching,"raw_counts.csv, offset_standardization.csv",3cfe41c6db6dbd7fd20ff8027be5c727fa62508387c91ebc5fcf5a8720c62153
+rife_review.zip,RIFE and image controls,"summary.csv, paired_masks.csv, count_summary.csv, frames.csv (Repeat totals only)",01938ddeeb7377b680bfa6e1a9037c4a6373f29123dfa593254e756b2a93b2c1
+03_2B_mismatch.zip,Independent replay comparison,score_comparison.csv,862ca115fee4ef848ca9f31003b43c2cf0329c2b64e37464841d0f32dc2a3cdb
+grid_review.zip,02A YOLO26m grid,59 ZIP entries read and CRC-checked. See 02A source map for the published fields.,9c152bfc86676ca0888d540a28208d037b00c25cfe37cea53066b75b7b81efb3
+faster_rcnn_review.zip,02B Faster R-CNN grid,38 ZIP entries read and CRC-checked. See 02B source map for the published fields.,3a6e76c556a46f4c2edea1ce1073ae7f75c34a2996f04bda40caaaa5488b49f2
+02A2_review.zip,02A.2 completed learning-rate grid,36 entries CRC-checked. Ten available member hashes matched complete.json. See the 02A.2 source map.,ba90c367f908ec8c9af0d26dd274d8444269aa62faa541f606cb71195741a0ed
+02A3_v2_review.zip,02A.3 screen and repeats,All 66 listed member hashes matched checksums.json. See the 02A.3 source map.,c2e4720eafd2f5c11415a1cd62df36d5f58760b910a287b369ddc84b305c0163
+02C2_Y11_review.zip,Y11 subset runs,All 43 listed checksums verified. See 02C.2 source map.,b3bfd80638c78fa2bd65415e46885161ffe05ba4833dfb0fdadc7c69db7817d8
+CONTINUUM_02A_3_YOLO26m_After_02A2.ipynb,02A.3 design history,02A.3-2 introduction and launch settings,e93f71c293cdf4c8972f066f6e675cb8de29616b8b1e8890549de953dba47e30
+CONTINUUM_02A_3_YOLO26m_Hyperparameter_Study.ipynb,02A.3 design history,02A.3-1 introduction and launch settings,ec9396efc18cc5d4b1eef4909da05e9cad99bce21b728b47cb3718e30b7ae076
+CONTINUUM_02A_3_YOLO26m_Parallel_v2.ipynb,02A.3 design history,02A.3-2 introduction and launch settings,b7656382ae8e505a23768a30d7ab3649345409e47c0c3825aaac44b87990828a
+primary_locked_review.zip,"Held-out tracking, counts and display rule",401 members in 04/checksums.json. See the 04 source map.,495f41c786d9610bad73761e513a114f0bf8b9675fc282b1d25bedda6a6df6cc
+04B_table4_review.zip,"Intact detection, Table 4",9 members in 04B/checksums.json. See the 04B source map.,f895268530046f1d2986dbe6e446e061c5bf0aa68d658c5032f571e2ed72b2d1

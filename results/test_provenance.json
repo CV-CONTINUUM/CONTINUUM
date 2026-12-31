@@ -1,0 +1,51 @@
+{
+  "scope": "Selected identifiers from completed 04 and 04B records. No images, predictions or private locations.",
+  "protocol_sha256": "ded7f34a6b17190e4f524b7f766d60b873efbed019438fbe4d26ffaef0aafa7c",
+  "addendum_A_sha256": "945e12a5fc3cbfa25e0fbab396be86adbfb81ebfa37160a8b059cf9240cc5b97",
+  "addendum_B_sha256": "9cf9e61cac04a3fc94aaed6636d1f639acf1fcbc54f331499b3501579b6f67cb",
+  "final_record_sha256": "16110648aceb94adb2740ec713288f0d2af510a002d5ddb4d5bc142fd7b11b2e",
+  "primary_manifest_sha256": "22538859761d39406141266da02e3b30172713a255f0b6c06710027403c412bf",
+  "checkpoint_sha256": {
+    "F3": "97bd9aa6839731b5f7cd9734de1a990c9171e8633fe6de748961b57033d5b6d3",
+    "Y11": "087125e5fe56dfc3ca16b6214f6865f5c3bb0b8af2c987d6669893adadf42fb6",
+    "Y3": "652fe4cb14f694d90f325fe5c963364b90851f0138c46ac87c8d9604bb597854",
+    "Z960": "401cea9ab23ad19246ff7744859816bc599f350e93c9dd30367b6f0a0745d0b7"
+  },
+  "per_scene": {
+    "MOT17-04": {
+      "frames": 1050,
+      "fps": 30,
+      "image_set_sha256": "e4313c0775e5a7a8422d57cf2ec43280800f5019501b457123b19d194c644367",
+      "labels_sha256": "f8cfbe36ef38a2e1857d7ebfe7d754b2355a3ffb9e1f9cedea435e86e4fbc948",
+      "yolo_cache_sha256": {
+        "Y3": "f4954cbca6bee17f86acdcfbf8c0ec8d5f0a2d356c2811d8d53d880e5fcbbee6",
+        "Y11": "73df3a3b630ec3703c06c66799ef3f0a1e1893a1ee1ac76cc37d3faaba248e5b",
+        "Z960": "20e7f469a2dbf39003142bfdaf1a3a1079f24e1577c264e69712e933ec9730d5"
+      },
+      "F3_blocks": 17
+    },
+    "MOT17-09": {
+      "frames": 525,
+      "fps": 30,
+      "image_set_sha256": "ceb0b396a6c50dd19279c1141070f6ac17a234698423fc23397ddc5541e5801c",
+      "labels_sha256": "592f0d5b519c03b35bb1578c33d726460f63abb91ea0c515f87e8d6d76be001d",
+      "yolo_cache_sha256": {
+        "Y3": "56cd58c8260f79332235d88a07c627139e53f1e9423fd73fe64c98245537b8a4",
+        "Y11": "6c2be381350f46bb654338e8aad40dbdb896a391b8aea621021724e50bc5318f",
+        "Z960": "b0e88e7010220f2b08c8dcf352d237ebfb0248211511ad2a75a24b2d6e9cdaf7"
+      },
+      "F3_blocks": 9
+    }
+  },
+  "v4_engine_sha256": "0136010e9d25e9cfef6cb4f93f5b120189952d764b53bd621a01bb70c02178ce",
+  "masks_sha256": {
+    "validation_13_gaps": "1831d9c5153e8b1b093a836a40b3931ae9e83e676f7a3a2602b1fd78386cdb16",
+    "held_out_gaps.csv": "d6636b283a37880ed17f26aee8713f5c1a4c75fae2e66605b975e41eba42391a",
+    "held_out_hidden_frames.csv": "38c0c1bbf1ea9010af0ad0888c93b7c94f4d633764c6f60b277a090b82ac876d"
+  },
+  "reviewed_04B_notebook_sha256": "7e0d8239eeb22604342c1ed6ff548619190e7b0fc4b15ac836260f90e574a2ae",
+  "archive_sha256": {
+    "04": "495f41c786d9610bad73761e513a114f0bf8b9675fc282b1d25bedda6a6df6cc",
+    "04B": "f895268530046f1d2986dbe6e446e061c5bf0aa68d658c5032f571e2ed72b2d1"
+  }
+}

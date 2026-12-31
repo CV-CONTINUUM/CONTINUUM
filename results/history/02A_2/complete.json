@@ -1,0 +1,13 @@
+{
+  "validation.csv": "1b3cf786e6d31663f27b622f0e6d74342b33b2e605f9afbac2641b36f9da9b8b",
+  "training.csv": "1b34c76881f4703eb07d0f05441af0b4d1ab0cb5a2bf76c552b5d09f3e8b575e",
+  "ranking.csv": "e280efdceb3a21eb5ce443f71edeb0fc08b774bdac6576f1671c1572da437406",
+  "epoch10.csv": "af08ac096602c5d1176e3f27c9375ec6d9a07a406ffb1cb648cf5792a0bc2cc1",
+  "label_manifest.csv": "e7d84316726033a314e970a393a889e25cd6aa9d8cd2323f7893d5efcb92e515",
+  "dataset.json": "32a1ed3b0c97f42e951c2f3cf8001f23d40940d5cf7cdbcd42a61f2730012cbe",
+  "source.json": "2bee777970a4ad91f9752a648b62afe45687f1f837bc5034c2b602f67e2caca9",
+  "protocol.json": "72ee84eda7ade9b29c3c8893cc9b4b2e64877514191a92303ee9caf0f67390f2",
+  "best_trained.json": "a81861e7494f5c9024f8f674b9b4f3ed0c18febea7d89ce5a28a945146d6dc96",
+  "tracking_manifest.json": "02205340958447b312eed3dd4a7e3ca7a928cc9861d0a1c13909b99e5496dbe2",
+  "tracking_validation.zip": "9e418f734b848ef6c85bdf747546996c6077ec668c5241b89c7d825274c29b4e"
+}

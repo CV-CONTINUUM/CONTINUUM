@@ -1,0 +1,178 @@
+{
+  "data": {
+    "copy": "Use exactly one sequence copy per scene, in priority FRCNN, DPM, SDP. Do not read provided detection files. Check seqinfo.ini against this metadata before evaluation. An inconsistency requires investigation, never redraw masks.",
+    "image_height": 1080,
+    "image_width": 1920,
+    "labels": "TrackEval MOT17 pedestrian preprocessing for localization and tracking. For raw count accuracy use the number of valid pedestrian labels at that timestamp as in 03.1. No labels, full-sequence counts, hidden pixels or hidden detections in recovery.",
+    "metadata": "https://motchallenge.net/data/MOT17/",
+    "native_fps": 30,
+    "role": "Internal held-out scenes from the annotated MOT17 training split. These are not official MOTChallenge test leaderboard scores.",
+    "sequence_frames": {
+      "MOT17-04": 1050,
+      "MOT17-09": 525
+    }
+  },
+  "display_rule": {
+    "controls": [
+      "all B2",
+      "time-only first six B2 frames",
+      "original v2 rule on B2"
+    ],
+    "crowding": "other centers within one left box height",
+    "formula": "For B1 and B2 use center distance between left-1 and left for that ID, divided by observed height at left, times missing-frame offset. No future input. M1 uses endpoint center displacement divided by endpoint separation in frames and by height at left, times distance to nearer endpoint.",
+    "logic": "Keep only if speed is known and offset <= 6 frames and normalized travel <= 0.25 inclusive. Fixed in frames, i.e. 0.200 s at 30 fps. Crowding is descriptive only. The alternative Kalman velocity gate is supplementary.",
+    "match_iou": 0.5,
+    "max_endpoint_steps": 6,
+    "max_travel_heights": 0.25,
+    "offline_uses_nearest": true,
+    "online_uses_past_only": true,
+    "score": "After each policy, repeat MOT distractor preprocessing and position matching. Report coverage as retained / all emitted. Precision is TP / (TP+FP). Recall is TP / all marked pedestrian instances in gaps. Risk is 1 minus precision. Report empty proportions as undefined, never as perfect.",
+    "unknown_speed": "abstain"
+  },
+  "governance": {
+    "RIFE": "Optional exploratory offline study outside the primary comparison. Develop only on 13. If included, record implementation, weights hash, interpolation schedule and detection settings before opening either scene. Use the identical masks, only observed endpoints and their times, fresh inference on generated frames and separate tracker state. Generated imagery is estimated. No access to hidden pixels for reconstruction. Omit the branch from the locked comparison if not specified in time.",
+    "run": "One frozen evaluation pass for both scenes. Finalize any optional offline addendum before opening either scene. No retuning, redraw, favorable checkpoint substitution or deletion of unfavorable masks. Resume identical interrupted jobs only. Record any technical deviation before interpreting scores."
+  },
+  "masks": {
+    "actual_seconds": [
+      0.1,
+      0.26666666666666666,
+      0.5,
+      1.0
+    ],
+    "bursts_per_mask": 6,
+    "files_sha256": {
+      "gaps.csv": "d6636b283a37880ed17f26aee8713f5c1a4c75fae2e66605b975e41eba42391a",
+      "hidden_frames.csv": "38c0c1bbf1ea9010af0ad0888c93b7c94f4d633764c6f60b277a090b82ac876d"
+    },
+    "generator": "NumPy default_rng(seed), reset per scene. edges=linspace(0,N,7,dtype=int). For each consecutive (a,b) sample integers(a+11,b-30-8) with exclusive upper bound. Use fixed CSV in evaluation.",
+    "lengths": [
+      3,
+      8,
+      15,
+      30
+    ],
+    "rounding": "nearest integer with ties to even",
+    "seeds": [
+      447,
+      448,
+      449
+    ],
+    "starts": "One-based, same six block starts per seed and scene for all durations, candidates and methods. Intervals include both ends. Left and right are observed. One separate full clip per seed and length. Never union masks.",
+    "target_seconds": [
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ]
+  },
+  "methods": {
+    "B0": "Interrupted stream, no output in each gap. Treat as zero only for a diagnostic. Never tell a user the scene is empty.",
+    "B1": "Extrapolate the center displacement of IDs observed on both left-1 and left. Keep the size from left.",
+    "B2": "Snapshot ByteTrack after each empty update. Use confirmed lost IDs last seen at left, within native buffer and present in the left frame. This fixes eligibility and does not attribute errors to a unique cause.",
+    "Constant16": "Count only, rounded training mean 47771/2991. Secondary baseline.",
+    "Hold": "Count only. Repeat the interrupted B0 raw emitted track count on frame first-1 through the entire burst, including a genuine zero. Never use first hidden prediction, intact count, filtered count or GT. No tracking scores for Hold.",
+    "M1": "Non-causal offline reference only. Linearly interpolate the four corners for a shared predicted ID at left and right. Latency (right-frame)/fps. Never treat as online.",
+    "box_handling": "Clip coordinates to image boundaries, drop nonpositive extents. Do not infer additional boxes or IDs from ground truth.",
+    "clean": "Run full intact tracker for the scoring reference only."
+  },
+  "models": {
+    "batch": 8,
+    "checkpoints": {
+      "Y3": {
+        "checkpoint_sha256": "652fe4cb14f694d90f325fe5c963364b90851f0138c46ac87c8d9604bb597854",
+        "epoch": 1,
+        "imgsz": 960,
+        "lr0": 3e-05,
+        "predict_kwargs": {
+          "classes": [
+            0
+          ],
+          "conf": 0.001,
+          "device": 0,
+          "imgsz": 960,
+          "iou": 0.7,
+          "max_det": 300,
+          "nms": false,
+          "verbose": false
+        }
+      },
+      "Z960": {
+        "checkpoint_sha256": "401cea9ab23ad19246ff7744859816bc599f350e93c9dd30367b6f0a0745d0b7",
+        "epoch": 0,
+        "imgsz": 960,
+        "lr0": null,
+        "predict_kwargs": {
+          "classes": [
+            0
+          ],
+          "conf": 0.001,
+          "device": 0,
+          "imgsz": 960,
+          "iou": 0.7,
+          "max_det": 300,
+          "nms": false,
+          "verbose": false
+        }
+      }
+    },
+    "family": "YOLO26m",
+    "head": "end-to-end",
+    "ordered_frames": true,
+    "precision": "FP32",
+    "primary": "Y3",
+    "raw_detection_input": "original xyxy, positive width and height, person, score strictly greater than 0.10. No GT filtering.",
+    "reference": "Z960",
+    "selection": "Keep Y3 epoch 1 and pretrained Z960 fixed for this comparison. Detector extensions remain validation analyses. Any separate detector grid test must be declared before viewing held-out results."
+  },
+  "primary_question": {
+    "contrast": "Does the original display rule retain more precise boxes than expected at its own time-offset mix?",
+    "estimator": "Keep original unfiltered TP/FP labels fixed and exclude ignored boxes. Pool the three mask sets per scene. At each offset j compute P_j over all scored B2 estimates. Let n_j be scored boxes retained by v2 at j. Delta_pp=100*(TP_retained/sum(n_j) - sum(n_j*P_j)/sum(n_j)). Omit j with zero weight. If no retained scored boxes, report undefined. Also report this separately by mask and report policy precision, recall and fraction shown after rematching.",
+    "interpretation": "Only describe the direction as replicated across both scenes if both point differences are strictly positive and defined. Otherwise report mixed, null, reversed or inconclusive as appropriate. No post-test cutoffs, significance or deployment claims.",
+    "scope": "Y3, B2, 1.00 s, reported separately for each scene. Additional offsets, shorter gaps and Z960 are secondary."
+  },
+  "purpose": "Internal fixed analysis plan for trajectory recovery. Prepared after validation and before test evaluation. No external registration is implied.",
+  "secondary_endpoints": {
+    "aggregation": "For each detector, scene and duration, retain each mask row and arithmetic means across three masks for core scores, as in 03. Pool TP/FP/FN for the policy and offset diagnostics, as in 03.1. For a zero denominator report NA and valid-mask count, never impute. Always show each scene separately. No independent-trial inference from overlapping masks or frames. Exposure to loss increases with gap length and differs by clip.",
+    "count": "Primary count comparison is B2 raw-count MAE minus Hold MAE against annotations on identical hidden frames. Positive favors Hold. Report raw MAE, signed bias, MAE minus clean MAE, and mean absolute difference to the intact tracker separately. Count before distractor filtering and before any display rule. Report empty output and constant 16 as controls. No equivalence margin.",
+    "localization": "One-to-one match per frame with IoU >=0.50, maximize valid pair count then IoU as in 03. Gap precision, recall and F1 plus TP, FP, FN. Report B2 first and last missing frame precision by offset at one second. Precision refers to locations only.",
+    "tracking": "Full timelines only. TrackEval HOTA, DetA, AssA, IDF1, ID switches and fragmentation. Include clean and no-repair references. Preserve all original timestamps."
+  },
+  "software": {
+    "coco": "2.0.11",
+    "matplotlib": "3.10.0",
+    "numpy": "2.4.6",
+    "opencv": "4.14.0",
+    "pandas": "2.2.3",
+    "python": "3.13.18",
+    "scipy": "1.16.3",
+    "supervision": "0.26.1",
+    "torch": "2.14.1+cu130",
+    "trackeval": "1.3.0",
+    "ultralytics": "8.4.241"
+  },
+  "tracker": {
+    "frame_rate": 30,
+    "lost_track_buffer": 36,
+    "minimum_consecutive_frames": 1,
+    "minimum_matching_threshold": 0.8,
+    "state": "Reset ByteTrack for each detector \u00d7 sequence \u00d7 mask and separately for intact video. Pass empty [0,5] inputs once per hidden timestamp. Reuse observed output across all trajectory branches. Estimate boxes never feed association.",
+    "track_activation_threshold": 0.25
+  },
+  "validation": {
+    "indexing": "Zero-based code cell positions counting markdown. UTF-8 source joined as stored.",
+    "protocol_sha256": "9123bf0e31c4f92556cc936e14e28e5d13fe036bf4912b4b292cd041ed8c25ca",
+    "reference_code_cell_hashes": {
+      "10": "977e67d33831b0f086d40657b99b9c6f81f0f2f091a2ebd760dcfd7017fc2d3b",
+      "12": "7597f037351c364638899657d57b7ae8467830a49a012ea351a4667cbc0c8933",
+      "14": "bb3aa4ad3a630c942d30c38f27e3f4aadf8542ae8ecf4146bf159e860569aa14",
+      "16": "6eb8ac4c10d7f4407ccb64e726162295d4309a401f171200cd123d5ccd589bc7",
+      "22": "a261f511afb42ebed62b393f40c3f5a5acd47eb3a2003df3190412f2eefaf7b1",
+      "5": "698b5246592d95af3867cbdfb95abd3fb6953ac596dcebdf0d06b911186d9551"
+    },
+    "reproduced_all_72_validation_gaps": true,
+    "scene": "MOT17-13",
+    "source_file": "CONTINUUM_03_v2_with_B2_Speed_Check_DONE(1).ipynb"
+  },
+  "version": "CONTINUUM-03-held-out-v1"
+}

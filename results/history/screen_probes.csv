@@ -1,0 +1,5 @@
+record_id,model,requested_mode,backend_end2end,backend_model_end2end,original_model_end2end,predictor_nms,predictor_end2end,iou_invariant,cap300_frame1,cap300_frame251,cap300_frame501,cap300_frame750,cap10_frame1,cap10_frame251,cap10_frame501,cap10_frame750,cap_probe_informative,cap_ok,restored_config_ok,mode_ok
+N80,YOLO11n,default,False,False,False,,,False,143,109,25,77,10,10,10,10,True,True,True,True
+N80,YOLO11s,default,False,False,False,,,False,130,76,29,65,10,10,10,10,True,True,True,True
+N80,YOLO26n,nms=False,True,True,False,False,,True,121,106,29,93,10,10,10,10,True,True,True,True
+N80,YOLO26s,nms=False,True,True,False,False,,True,118,110,17,88,10,10,10,10,True,True,True,True

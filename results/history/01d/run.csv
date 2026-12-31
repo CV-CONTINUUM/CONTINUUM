@@ -1,0 +1,2 @@
+record_id,gpu,gpu_GiB,python,torch,ultralytics,pycocotools,lap,seed,seed_448_run,distinct_primary_sessions,completed_models,fresh_starts,resource_failures,failed_960,manifest_sha256,selected
+N60,Tesla T4,14.6,3.13.18,2.14.1+cu130,8.4.241,2.0.11,,447,False,1,6,6,0,0,338612ca1ef5a75e4464ebd91d7d2510928cd72c3dffab1b8e67422a33aad6e2,yolo26m

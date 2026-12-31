@@ -1,0 +1,84 @@
+{
+  "revision": "02B-1",
+  "architecture": "fasterrcnn_mobilenet_v3_large_fpn",
+  "model_kwargs": {
+    "trainable_backbone_layers": 3,
+    "min_size": 640,
+    "max_size": 1024,
+    "box_score_thresh": 0.001,
+    "box_nms_thresh": 0.5,
+    "box_detections_per_img": 300,
+    "rpn_score_thresh": 0.05
+  },
+  "settings": {
+    "optimizer": "AdamW",
+    "weight_decay": 0.0001,
+    "lr_schedule": "constant",
+    "epochs": 10,
+    "batch": 2,
+    "workers": 2,
+    "seed": 447,
+    "flip": 0.5,
+    "amp": true,
+    "gradient_accumulation": 1
+  },
+  "pretrained": "COCO_V1",
+  "weights_url": "https://download.pytorch.org/models/fasterrcnn_mobilenet_v3_large_fpn-fb6a3cc7.pth",
+  "head": "copied background and person classes",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "coco": "2.0.11"
+  },
+  "gpu": "Tesla T4",
+  "rates": {
+    "F1": 0.0001,
+    "F2": 3e-05,
+    "F3": 1e-05
+  },
+  "eval_epochs": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    10
+  ],
+  "train": [
+    "02",
+    "05",
+    "10",
+    "11"
+  ],
+  "validation": [
+    "13"
+  ],
+  "test_excluded": [
+    "04",
+    "09"
+  ],
+  "train_images": 2991,
+  "validation_images": 750,
+  "policy": "A, marked class 1",
+  "subset_check": "338612ca1ef5a75e4464ebd91d7d2510928cd72c3dffab1b8e67422a33aad6e2",
+  "eval_batch": 8,
+  "person_label": 1,
+  "ap_cap": 100,
+  "ignore": [
+    2,
+    7,
+    8,
+    12
+  ],
+  "height_px": [
+    50,
+    100
+  ],
+  "eval_precision": "fp32",
+  "selection": [
+    "max AP50_95",
+    "max AP50",
+    "earliest epoch",
+    "run name"
+  ]
+}

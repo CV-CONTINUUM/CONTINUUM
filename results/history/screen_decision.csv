@@ -1,0 +1,2 @@
+record_id,scene,frames,target_boxes,gpu,ultralytics,torch_version,pycocotools_version,input_size,batch,budget_seconds,elapsed_seconds,baseline_valid,failures,selected,status,training_gate_measured,training_epoch_ratio,validation_only,test_sequences_accessed
+N80,MOT17-13,750,11642,Tesla T4,8.4.241,,,640,8,1800,309.321143626,True,0,YOLO26s,provisional_training_gate_pending,False,,True,False

@@ -1,0 +1,57 @@
+{
+  "revision": "02A.4-1",
+  "original_sha": "9c152bfc86676ca0888d540a28208d037b00c25cfe37cea53066b75b7b81efb3",
+  "source": {
+    "model": "yolo26m",
+    "sha256": "401cea9ab23ad19246ff7744859816bc599f350e93c9dd30367b6f0a0745d0b7"
+  },
+  "settings": {
+    "epochs": 3,
+    "batch": 8,
+    "workers": 2,
+    "device": 0,
+    "optimizer": "AdamW",
+    "lrf": 0.1,
+    "cos_lr": false,
+    "warmup_epochs": 0.5,
+    "warmup_bias_lr": 0.0,
+    "weight_decay": 0.0005,
+    "seed": 447,
+    "deterministic": true,
+    "patience": 0,
+    "mosaic": 0.0,
+    "mixup": 0.0,
+    "close_mosaic": 0,
+    "cache": false,
+    "val": false,
+    "amp": true,
+    "cls_remap": true,
+    "plots": false,
+    "save": true,
+    "save_period": 1,
+    "imgsz": 960,
+    "lr0": 3e-05
+  },
+  "validation": "MOT17-13",
+  "seed": 447,
+  "epoch": 3,
+  "train": [
+    "02",
+    "05",
+    "10",
+    "11"
+  ],
+  "mot20": {
+    "01": 429,
+    "02": 2782,
+    "03": 2405,
+    "05": 3315
+  },
+  "sizes": {
+    "D25": 748,
+    "D50": 1496,
+    "D100": 2991,
+    "D20": 11922
+  },
+  "nested_manifest": "d4264cb1bd7b7b3c9a0be93be3a7c625bfa6a8cd4d0c7f852b0e19c176970128"
+}

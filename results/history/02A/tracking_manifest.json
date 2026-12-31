@@ -1,0 +1,107 @@
+{
+  "sequence": "MOT17-13",
+  "purpose": "validation",
+  "fps": 25,
+  "frame_count": 750,
+  "coordinates": "original pixel xyxy",
+  "confidence_floor": 0.001,
+  "max_det": 300,
+  "pre_annotation_filter": true,
+  "matching_baseline": "pretrained_960",
+  "models": {
+    "pretrained_640": {
+      "run": "Z640",
+      "epoch": 0,
+      "imgsz": 640,
+      "lr0": null,
+      "checkpoint_sha256": "401cea9ab23ad19246ff7744859816bc599f350e93c9dd30367b6f0a0745d0b7",
+      "AP50": 0.6568631941710895,
+      "AP50_95": 0.33137126901829705,
+      "zip_member": "pretrained_640.npz",
+      "cache_sha256": "51ddf2be521051e8db6ad02d5c8c397d97b013602f9ad1fa807d55146d12b766",
+      "predict_kwargs": {
+        "conf": 0.001,
+        "iou": 0.7,
+        "max_det": 300,
+        "classes": [
+          0
+        ],
+        "nms": false,
+        "device": 0,
+        "verbose": false,
+        "imgsz": 640
+      }
+    },
+    "pretrained_960": {
+      "run": "Z960",
+      "epoch": 0,
+      "imgsz": 960,
+      "lr0": null,
+      "checkpoint_sha256": "401cea9ab23ad19246ff7744859816bc599f350e93c9dd30367b6f0a0745d0b7",
+      "AP50": 0.718285297818458,
+      "AP50_95": 0.378394141781529,
+      "zip_member": "pretrained_960.npz",
+      "cache_sha256": "935635c1b6469422e3d7478350dbeea60143b5fcdcce9a4fcbf85e3156a2ad73",
+      "predict_kwargs": {
+        "conf": 0.001,
+        "iou": 0.7,
+        "max_det": 300,
+        "classes": [
+          0
+        ],
+        "nms": false,
+        "device": 0,
+        "verbose": false,
+        "imgsz": 960
+      }
+    },
+    "selected_trained": {
+      "run": "Y3",
+      "epoch": 1,
+      "imgsz": 960,
+      "lr0": 3e-05,
+      "checkpoint_sha256": "652fe4cb14f694d90f325fe5c963364b90851f0138c46ac87c8d9604bb597854",
+      "AP50": 0.748364180551929,
+      "AP50_95": 0.41408678141271316,
+      "zip_member": "selected_trained.npz",
+      "cache_sha256": "6af2386f5f5f11de635aeef8d482cdfb55b773403f16359b09b76c04d3989207",
+      "predict_kwargs": {
+        "conf": 0.001,
+        "iou": 0.7,
+        "max_det": 300,
+        "classes": [
+          0
+        ],
+        "nms": false,
+        "device": 0,
+        "verbose": false,
+        "imgsz": 960
+      }
+    }
+  },
+  "image_size": [
+    1920,
+    1080
+  ],
+  "image_size_order": "width,height",
+  "predict_kwargs": {
+    "conf": 0.001,
+    "iou": 0.7,
+    "max_det": 300,
+    "classes": [
+      0
+    ],
+    "nms": false,
+    "device": 0,
+    "verbose": false
+  },
+  "batch_size": 8,
+  "inference_precision": "FP32",
+  "software": {
+    "torch": "2.14.1+cu130",
+    "ultralytics": "8.4.241",
+    "coco": "2.0.11"
+  },
+  "head": "end-to-end",
+  "input": "ordered image paths, batches up to 8, same size within each batch"
+}

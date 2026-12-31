@@ -1,0 +1,2 @@
+attempt,utc,cuda,cudnn,gpu,numpy,onnxruntime,opencv,pandas,python,scipy,supervision,torch,trackeval,ultralytics,changed_keys,artifacts_at_start
+1,2026-12-26T22:01:16.163591+00:00,13.0,92400,Tesla T4,2.4.6,,4.14.0,2.2.3,3.13.18,1.16.3,0.26.1,2.14.1+cu130,1.3.0,8.4.241,,0

@@ -1,0 +1,11 @@
+{
+  "basis": "Transcribed from the confirmed team note shown in the Drive screenshot. Times have minute precision. Original note and Drive history remain private.",
+  "timezone": "Asia/Amman",
+  "team_confirmations_local": [
+    "2026-12-27T00:26+03:00",
+    "2026-12-27T00:39+03:00"
+  ],
+  "last_confirmation_utc": "2026-12-26T21:39Z",
+  "recorded_04_start_utc": "2026-12-26T22:01:16.163591+00:00",
+  "scope": "The team recorded that both scenes were still unopened. The runtime log timestamps the start of the run. The exact first file-read time is not independently recorded."
+}

@@ -1,0 +1,27 @@
+run,parent,change,imgsz,lr0,freeze,mosaic,mixup,optimizer,weight_decay,warmup_epochs,batch,cos_lr,seed,epochs,warmup_bias_lr,lrf
+Y1,Y1,LR / resolution,640,0.0001,0,0.0,0.0,AdamW,0.0005,0.5,8,False,447,10,0.0,0.1
+Y2,Y2,LR / resolution,640,3e-05,0,0.0,0.0,AdamW,0.0005,0.5,8,False,447,10,0.0,0.1
+Y3,Y3,LR / resolution,960,3e-05,0,0.0,0.0,AdamW,0.0005,0.5,8,False,447,10,0.0,0.1
+Y4,Y4,LR / resolution,640,1e-05,0,0.0,0.0,AdamW,0.0005,0.5,8,False,447,10,0.0,0.1
+Y5,Y5,LR / resolution,960,1e-05,0,0.0,0.0,AdamW,0.0005,0.5,8,False,447,10,0.0,0.1
+Y6,Y6,LR / resolution,960,0.0001,0,0.0,0.0,AdamW,0.0005,0.5,8,False,447,10,0.0,0.1
+Y7,Y5,Freeze first 5 blocks,960,1e-05,5,0.0,0.0,AdamW,0.0005,0.5,8,False,447,10,0.0,0.1
+Y8,Y3,Freeze first 5 blocks,960,3e-05,5,0.0,0.0,AdamW,0.0005,0.5,8,False,447,10,0.0,0.1
+Y9,Y5,Mosaic 0.50,960,1e-05,0,0.5,0.0,AdamW,0.0005,0.5,8,False,447,10,0.0,0.1
+Y10,Y3,Mosaic 0.50,960,3e-05,0,0.5,0.0,AdamW,0.0005,0.5,8,False,447,10,0.0,0.1
+Y11,Y5,Freeze + Mosaic,960,1e-05,5,0.5,0.0,AdamW,0.0005,0.5,8,False,447,10,0.0,0.1
+Y12,Y3,Freeze + Mosaic,960,3e-05,5,0.5,0.0,AdamW,0.0005,0.5,8,False,447,10,0.0,0.1
+Y13,Y5,Weight decay 0.0001,960,1e-05,0,0.0,0.0,AdamW,0.0001,0.5,8,False,447,10,0.0,0.1
+Y14,Y3,Weight decay 0.0001,960,3e-05,0,0.0,0.0,AdamW,0.0001,0.5,8,False,447,10,0.0,0.1
+Y15,Y5,Weight decay 0.001,960,1e-05,0,0.0,0.0,AdamW,0.001,0.5,8,False,447,10,0.0,0.1
+Y16,Y3,Weight decay 0.001,960,3e-05,0,0.0,0.0,AdamW,0.001,0.5,8,False,447,10,0.0,0.1
+Y17,Y5,MixUp 0.10,960,1e-05,0,0.0,0.1,AdamW,0.0005,0.5,8,False,447,10,0.0,0.1
+Y18,Y3,MixUp 0.10,960,3e-05,0,0.0,0.1,AdamW,0.0005,0.5,8,False,447,10,0.0,0.1
+Y19,Y5,Cosine schedule,960,1e-05,0,0.0,0.0,AdamW,0.0005,0.5,8,True,447,10,0.0,0.1
+Y20,Y3,Cosine schedule,960,3e-05,0,0.0,0.0,AdamW,0.0005,0.5,8,True,447,10,0.0,0.1
+Y21,Y5,Warm-up 2 epochs,960,1e-05,0,0.0,0.0,AdamW,0.0005,2.0,8,False,447,10,0.0,0.1
+Y22,Y3,Warm-up 2 epochs,960,3e-05,0,0.0,0.0,AdamW,0.0005,2.0,8,False,447,10,0.0,0.1
+Y23,Y5,Batch 4,960,1e-05,0,0.0,0.0,AdamW,0.0005,0.5,4,False,447,10,0.0,0.1
+Y24,Y3,Batch 4,960,3e-05,0,0.0,0.0,AdamW,0.0005,0.5,4,False,447,10,0.0,0.1
+Y25,Y5,SGD 0.001,960,0.001,0,0.0,0.0,SGD,0.0005,0.5,8,False,447,10,0.0,0.1
+Y26,Y3,SGD 0.00075,960,0.00075,0,0.0,0.0,SGD,0.0005,0.5,8,False,447,10,0.0,0.1

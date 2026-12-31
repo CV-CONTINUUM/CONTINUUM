@@ -1,0 +1,5 @@
+record_id,model,AP50_gain_pp,small_AP50_gain_pp,inference_time_ratio,accuracy_gate,inference_speed_gate,low_match_gate,high_recall_alternative,low_score_proxy_gate,output_contract_gate,eligible
+N80,YOLO11n,0.0,0.0,1.0,False,True,True,False,True,True,False
+N80,YOLO11s,8.056632,6.407295,1.12156,True,True,True,False,True,True,True
+N80,YOLO26n,1.063396,0.705861,1.004609,False,True,True,False,True,True,False
+N80,YOLO26s,10.308006,9.062768,1.189086,True,True,True,False,True,True,True

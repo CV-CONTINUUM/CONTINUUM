@@ -1,0 +1,1386 @@
+{
+  "revision": "02A.3-2",
+  "grid_sha256": "9c152bfc86676ca0888d540a28208d037b00c25cfe37cea53066b75b7b81efb3",
+  "source": {
+    "model": "yolo26m",
+    "sha256": "401cea9ab23ad19246ff7744859816bc599f350e93c9dd30367b6f0a0745d0b7"
+  },
+  "extension_sha": "e447bfc57e3740138350bafcdadefbc2dfea4d7941f6940f2c917e281f93cebf",
+  "shards": 2,
+  "settings": {
+    "epochs": 10,
+    "batch": 8,
+    "workers": 2,
+    "device": 0,
+    "optimizer": "AdamW",
+    "lrf": 0.1,
+    "cos_lr": false,
+    "warmup_epochs": 0.5,
+    "warmup_bias_lr": 0.0,
+    "weight_decay": 0.0005,
+    "seed": 447,
+    "deterministic": true,
+    "patience": 0,
+    "mosaic": 0.0,
+    "mixup": 0.0,
+    "close_mosaic": 0,
+    "cache": false,
+    "val": false,
+    "amp": true,
+    "cls_remap": true,
+    "plots": false,
+    "save": true,
+    "save_period": 1
+  },
+  "design": {
+    "Y1": [
+      640,
+      0.0001
+    ],
+    "Y2": [
+      640,
+      3e-05
+    ],
+    "Y3": [
+      960,
+      3e-05
+    ],
+    "Y4": [
+      640,
+      1e-05
+    ],
+    "Y5": [
+      960,
+      1e-05
+    ],
+    "Y6": [
+      960,
+      0.0001
+    ]
+  },
+  "tests": [
+    [
+      "Freeze first 5 blocks",
+      {
+        "freeze": 5
+      }
+    ],
+    [
+      "Mosaic 0.50",
+      {
+        "mosaic": 0.5
+      }
+    ],
+    [
+      "Freeze + Mosaic",
+      {
+        "freeze": 5,
+        "mosaic": 0.5
+      }
+    ],
+    [
+      "Weight decay 0.0001",
+      {
+        "weight_decay": 0.0001
+      }
+    ],
+    [
+      "Weight decay 0.001",
+      {
+        "weight_decay": 0.001
+      }
+    ],
+    [
+      "MixUp 0.10",
+      {
+        "mixup": 0.1
+      }
+    ],
+    [
+      "Cosine schedule",
+      {
+        "cos_lr": true
+      }
+    ],
+    [
+      "Warm-up 2 epochs",
+      {
+        "warmup_epochs": 2.0
+      }
+    ],
+    [
+      "Batch 4",
+      {
+        "batch": 4
+      }
+    ],
+    [
+      "SGD recipe",
+      {
+        "optimizer": "SGD",
+        "lr0": 0.001
+      }
+    ]
+  ],
+  "epochs_scored": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    10
+  ],
+  "screen_seed": 447,
+  "repeats": [
+    448,
+    449
+  ],
+  "original": {
+    "revision": "26m-full-1",
+    "architecture": "yolo26m",
+    "pretrained": "yolo26m.pt",
+    "versions": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.241",
+      "coco": "2.0.11"
+    },
+    "gpu": "Tesla T4",
+    "settings": {
+      "epochs": 10,
+      "batch": 8,
+      "workers": 2,
+      "device": 0,
+      "optimizer": "AdamW",
+      "lrf": 0.1,
+      "cos_lr": false,
+      "warmup_epochs": 0.5,
+      "warmup_bias_lr": 0.0,
+      "weight_decay": 0.0005,
+      "seed": 447,
+      "deterministic": true,
+      "patience": 0,
+      "mosaic": 0.0,
+      "mixup": 0.0,
+      "close_mosaic": 0,
+      "cache": false,
+      "val": false,
+      "amp": true,
+      "cls_remap": true,
+      "plots": false,
+      "save": true,
+      "save_period": 1
+    },
+    "eval_epochs": [
+      1,
+      2,
+      3,
+      5,
+      7,
+      10
+    ],
+    "rates": {
+      "Y1": 0.0001,
+      "Y2": 3e-05
+    },
+    "imgsz": {
+      "Y1": 640,
+      "Y2": 640,
+      "Y3": 960,
+      "Z640": 640,
+      "Z960": 960
+    },
+    "train": [
+      "02",
+      "05",
+      "10",
+      "11"
+    ],
+    "validation": [
+      "13"
+    ],
+    "test_excluded": [
+      "04",
+      "09"
+    ],
+    "train_images": 2991,
+    "validation_images": 750,
+    "policy": "A, marked class 1",
+    "seed": 447,
+    "subset_check": "338612ca1ef5a75e4464ebd91d7d2510928cd72c3dffab1b8e67422a33aad6e2",
+    "eval_batch": 8,
+    "nms": false,
+    "conf": 0.001,
+    "iou": 0.7,
+    "classes": [
+      0
+    ],
+    "max_det": 300,
+    "ap_cap": 100,
+    "ignore": [
+      2,
+      7,
+      8,
+      12
+    ],
+    "height_px": [
+      50,
+      100
+    ],
+    "selection": [
+      "max AP50_95",
+      "max AP50",
+      "earliest epoch",
+      "smaller imgsz",
+      "run name"
+    ],
+    "Y3": "Use the rate from the best scheduled checkpoint of Y1 and Y2. Start from COCO."
+  },
+  "selection": "Best validation AP50_95, AP50, earlier epoch, smaller resolution, ID",
+  "stop_rule": "Retrospective only. Two checks without AP50_95 improvement.",
+  "sgd": "0.001 for both. Use 0.00075 for the second when both controls have the same resolution.",
+  "phase": "full",
+  "jobs": {
+    "Y1": {
+      "run": "Y1",
+      "parent": "Y1",
+      "change": "LR / resolution",
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0005,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.0,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 640,
+        "lr0": 0.0001
+      }
+    },
+    "Y2": {
+      "run": "Y2",
+      "parent": "Y2",
+      "change": "LR / resolution",
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0005,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.0,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 640,
+        "lr0": 3e-05
+      }
+    },
+    "Y3": {
+      "run": "Y3",
+      "parent": "Y3",
+      "change": "LR / resolution",
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0005,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.0,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 960,
+        "lr0": 3e-05
+      }
+    },
+    "Y4": {
+      "run": "Y4",
+      "parent": "Y4",
+      "change": "LR / resolution",
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0005,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.0,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 640,
+        "lr0": 1e-05
+      }
+    },
+    "Y5": {
+      "run": "Y5",
+      "parent": "Y5",
+      "change": "LR / resolution",
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0005,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.0,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 960,
+        "lr0": 1e-05
+      }
+    },
+    "Y6": {
+      "run": "Y6",
+      "parent": "Y6",
+      "change": "LR / resolution",
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0005,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.0,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 960,
+        "lr0": 0.0001
+      }
+    },
+    "Y7": {
+      "run": "Y7",
+      "parent": "Y5",
+      "change": "Freeze first 5 blocks",
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0005,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.0,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 960,
+        "lr0": 1e-05,
+        "freeze": 5
+      }
+    },
+    "Y8": {
+      "run": "Y8",
+      "parent": "Y3",
+      "change": "Freeze first 5 blocks",
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0005,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.0,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 960,
+        "lr0": 3e-05,
+        "freeze": 5
+      }
+    },
+    "Y9": {
+      "run": "Y9",
+      "parent": "Y5",
+      "change": "Mosaic 0.50",
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0005,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.5,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 960,
+        "lr0": 1e-05
+      }
+    },
+    "Y10": {
+      "run": "Y10",
+      "parent": "Y3",
+      "change": "Mosaic 0.50",
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0005,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.5,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 960,
+        "lr0": 3e-05
+      }
+    },
+    "Y11": {
+      "run": "Y11",
+      "parent": "Y5",
+      "change": "Freeze + Mosaic",
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0005,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.5,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 960,
+        "lr0": 1e-05,
+        "freeze": 5
+      }
+    },
+    "Y12": {
+      "run": "Y12",
+      "parent": "Y3",
+      "change": "Freeze + Mosaic",
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0005,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.5,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 960,
+        "lr0": 3e-05,
+        "freeze": 5
+      }
+    },
+    "Y13": {
+      "run": "Y13",
+      "parent": "Y5",
+      "change": "Weight decay 0.0001",
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0001,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.0,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 960,
+        "lr0": 1e-05
+      }
+    },
+    "Y14": {
+      "run": "Y14",
+      "parent": "Y3",
+      "change": "Weight decay 0.0001",
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0001,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.0,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 960,
+        "lr0": 3e-05
+      }
+    },
+    "Y15": {
+      "run": "Y15",
+      "parent": "Y5",
+      "change": "Weight decay 0.001",
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.001,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.0,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 960,
+        "lr0": 1e-05
+      }
+    },
+    "Y16": {
+      "run": "Y16",
+      "parent": "Y3",
+      "change": "Weight decay 0.001",
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.001,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.0,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 960,
+        "lr0": 3e-05
+      }
+    },
+    "Y17": {
+      "run": "Y17",
+      "parent": "Y5",
+      "change": "MixUp 0.10",
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0005,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.0,
+        "mixup": 0.1,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 960,
+        "lr0": 1e-05
+      }
+    },
+    "Y18": {
+      "run": "Y18",
+      "parent": "Y3",
+      "change": "MixUp 0.10",
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0005,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.0,
+        "mixup": 0.1,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 960,
+        "lr0": 3e-05
+      }
+    },
+    "Y19": {
+      "run": "Y19",
+      "parent": "Y5",
+      "change": "Cosine schedule",
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": true,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0005,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.0,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 960,
+        "lr0": 1e-05
+      }
+    },
+    "Y20": {
+      "run": "Y20",
+      "parent": "Y3",
+      "change": "Cosine schedule",
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": true,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0005,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.0,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 960,
+        "lr0": 3e-05
+      }
+    },
+    "Y21": {
+      "run": "Y21",
+      "parent": "Y5",
+      "change": "Warm-up 2 epochs",
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 2.0,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0005,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.0,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 960,
+        "lr0": 1e-05
+      }
+    },
+    "Y22": {
+      "run": "Y22",
+      "parent": "Y3",
+      "change": "Warm-up 2 epochs",
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 2.0,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0005,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.0,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 960,
+        "lr0": 3e-05
+      }
+    },
+    "Y23": {
+      "run": "Y23",
+      "parent": "Y5",
+      "change": "Batch 4",
+      "settings": {
+        "epochs": 10,
+        "batch": 4,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0005,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.0,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 960,
+        "lr0": 1e-05
+      }
+    },
+    "Y24": {
+      "run": "Y24",
+      "parent": "Y3",
+      "change": "Batch 4",
+      "settings": {
+        "epochs": 10,
+        "batch": 4,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0005,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.0,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 960,
+        "lr0": 3e-05
+      }
+    },
+    "Y25": {
+      "run": "Y25",
+      "parent": "Y5",
+      "change": "SGD 0.001",
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "SGD",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0005,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.0,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 960,
+        "lr0": 0.001
+      }
+    },
+    "Y26": {
+      "run": "Y26",
+      "parent": "Y3",
+      "change": "SGD 0.00075",
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "SGD",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0005,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.0,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 960,
+        "lr0": 0.00075
+      }
+    }
+  },
+  "extension": {
+    "revision": "02A.2-1",
+    "grid_sha256": "9c152bfc86676ca0888d540a28208d037b00c25cfe37cea53066b75b7b81efb3",
+    "original": {
+      "revision": "26m-full-1",
+      "architecture": "yolo26m",
+      "pretrained": "yolo26m.pt",
+      "versions": {
+        "torch": "2.14.1+cu130",
+        "ultralytics": "8.4.241",
+        "coco": "2.0.11"
+      },
+      "gpu": "Tesla T4",
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0005,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.0,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1
+      },
+      "eval_epochs": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        10
+      ],
+      "rates": {
+        "Y1": 0.0001,
+        "Y2": 3e-05
+      },
+      "imgsz": {
+        "Y1": 640,
+        "Y2": 640,
+        "Y3": 960,
+        "Z640": 640,
+        "Z960": 960
+      },
+      "train": [
+        "02",
+        "05",
+        "10",
+        "11"
+      ],
+      "validation": [
+        "13"
+      ],
+      "test_excluded": [
+        "04",
+        "09"
+      ],
+      "train_images": 2991,
+      "validation_images": 750,
+      "policy": "A, marked class 1",
+      "seed": 447,
+      "subset_check": "338612ca1ef5a75e4464ebd91d7d2510928cd72c3dffab1b8e67422a33aad6e2",
+      "eval_batch": 8,
+      "nms": false,
+      "conf": 0.001,
+      "iou": 0.7,
+      "classes": [
+        0
+      ],
+      "max_det": 300,
+      "ap_cap": 100,
+      "ignore": [
+        2,
+        7,
+        8,
+        12
+      ],
+      "height_px": [
+        50,
+        100
+      ],
+      "selection": [
+        "max AP50_95",
+        "max AP50",
+        "earliest epoch",
+        "smaller imgsz",
+        "run name"
+      ],
+      "Y3": "Use the rate from the best scheduled checkpoint of Y1 and Y2. Start from COCO."
+    },
+    "gpu": "Tesla T4",
+    "versions": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.241",
+      "coco": "2.0.11"
+    },
+    "settings": {
+      "epochs": 10,
+      "batch": 8,
+      "workers": 2,
+      "device": 0,
+      "optimizer": "AdamW",
+      "lrf": 0.1,
+      "cos_lr": false,
+      "warmup_epochs": 0.5,
+      "warmup_bias_lr": 0.0,
+      "weight_decay": 0.0005,
+      "seed": 447,
+      "deterministic": true,
+      "patience": 0,
+      "mosaic": 0.0,
+      "mixup": 0.0,
+      "close_mosaic": 0,
+      "cache": false,
+      "val": false,
+      "amp": true,
+      "cls_remap": true,
+      "plots": false,
+      "save": true,
+      "save_period": 1
+    },
+    "design": {
+      "Y1": [
+        640,
+        0.0001
+      ],
+      "Y2": [
+        640,
+        3e-05
+      ],
+      "Y3": [
+        960,
+        3e-05
+      ],
+      "Y4": [
+        640,
+        1e-05
+      ],
+      "Y5": [
+        960,
+        1e-05
+      ],
+      "Y6": [
+        960,
+        0.0001
+      ]
+    },
+    "source": {
+      "model": "yolo26m",
+      "sha256": "401cea9ab23ad19246ff7744859816bc599f350e93c9dd30367b6f0a0745d0b7"
+    },
+    "follow_up": "Y5 then Y4. Y6 optional. Exploratory after Y1 to Y3.",
+    "overlay": "Frame 1, 251, 500, 750 plus earliest most crowded remaining frame. Fixed before scoring.",
+    "order": [
+      "Y5",
+      "Y4",
+      "Y6"
+    ],
+    "tags": [
+      "Y1",
+      "Y2",
+      "Y3",
+      "Y5",
+      "Y4",
+      "Y6"
+    ]
+  },
+  "software": {
+    "Y7": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.241",
+      "coco": "2.0.11"
+    },
+    "Y8": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.241",
+      "coco": "2.0.11"
+    },
+    "Y10": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.241",
+      "coco": "2.0.11"
+    },
+    "Y9": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.241",
+      "coco": "2.0.11"
+    },
+    "Y11": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.241",
+      "coco": "2.0.11"
+    },
+    "Y12": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.241",
+      "coco": "2.0.11"
+    },
+    "Y18": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.241",
+      "coco": "2.0.11"
+    },
+    "Y17": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.241",
+      "coco": "2.0.11"
+    },
+    "Y19": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.241",
+      "coco": "2.0.11"
+    },
+    "Y20": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.241",
+      "coco": "2.0.11"
+    },
+    "Y22": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.241",
+      "coco": "2.0.11"
+    },
+    "Y21": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.241",
+      "coco": "2.0.11"
+    },
+    "Y23": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.241",
+      "coco": "2.0.11"
+    },
+    "Y24": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.241",
+      "coco": "2.0.11"
+    },
+    "Y26": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.241",
+      "coco": "2.0.11"
+    },
+    "Y25": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.241",
+      "coco": "2.0.11"
+    },
+    "Y13": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.241",
+      "coco": "2.0.11"
+    },
+    "Y14": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.241",
+      "coco": "2.0.11"
+    },
+    "Y16": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.241",
+      "coco": "2.0.11"
+    },
+    "Y15": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.241",
+      "coco": "2.0.11"
+    },
+    "Y11_s448": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.241",
+      "coco": "2.0.11"
+    },
+    "Y12_s448": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.241",
+      "coco": "2.0.11"
+    },
+    "Y12_s449": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.241",
+      "coco": "2.0.11"
+    },
+    "Y11_s449": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.241",
+      "coco": "2.0.11"
+    }
+  },
+  "selected_controls": [
+    "Y5",
+    "Y3"
+  ]
+}

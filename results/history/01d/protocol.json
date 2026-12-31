@@ -1,0 +1,121 @@
+{
+  "revision": "six-model-subset-4.1",
+  "models": [
+    "yolo11n",
+    "yolo11s",
+    "yolo11m",
+    "yolo26n",
+    "yolo26s",
+    "yolo26m"
+  ],
+  "settings": {
+    "epochs": 5,
+    "imgsz": 640,
+    "batch": 8,
+    "workers": 2,
+    "device": 0,
+    "optimizer": "AdamW",
+    "lr0": 0.0003,
+    "lrf": 0.1,
+    "cos_lr": false,
+    "warmup_epochs": 0.5,
+    "warmup_bias_lr": 0.1,
+    "weight_decay": 0.0005,
+    "seed": 447,
+    "deterministic": true,
+    "patience": 0,
+    "mosaic": 0.0,
+    "mixup": 0.0,
+    "close_mosaic": 0,
+    "cache": false,
+    "val": false,
+    "amp": true,
+    "cls_remap": true,
+    "plots": false,
+    "save": true,
+    "save_period": -1
+  },
+  "gpu": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "ultralytics": "8.4.241",
+  "coco": "2.0.11",
+  "train": [
+    "02",
+    "05",
+    "10",
+    "11"
+  ],
+  "stride": 3,
+  "validation": [
+    "13"
+  ],
+  "locked": [
+    "04",
+    "09"
+  ],
+  "manifest": "338612ca1ef5a75e4464ebd91d7d2510928cd72c3dffab1b8e67422a33aad6e2",
+  "labels": "class 1 and mark 1",
+  "evaluation": {
+    "conf": 0.001,
+    "iou": 0.7,
+    "max_det": 300,
+    "ap_cap": 100,
+    "eval_batch": 8,
+    "ignore": [
+      2,
+      7,
+      8,
+      12
+    ],
+    "low": 0.1,
+    "high": 0.25,
+    "match_iou": 0.5,
+    "height_px": [
+      50,
+      100
+    ]
+  },
+  "probe": {
+    "size": 960,
+    "batch": 8,
+    "train_batches": 4,
+    "workers": 0,
+    "nbs": 8,
+    "epochs": 1,
+    "images": "densest training frames, 1 batch per scene"
+  },
+  "rule": {
+    "incumbent": "yolo26s",
+    "seed": 447,
+    "score_epoch": 5,
+    "gain_inclusive": 0.03,
+    "accuracy": "AP50 OR small_AP50",
+    "timing_epochs": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "epoch_ratio_strictly_below": 2.0,
+    "require_960_fit": true,
+    "rank": [
+      "higher_AP50_95",
+      "higher_AP50",
+      "lower_mean_epoch_seconds",
+      "name"
+    ],
+    "fallback": [
+      "yolo26s",
+      "yolo11s",
+      "yolo11n"
+    ],
+    "missing_640_reference": "fallback only",
+    "unmeasured": "no selection",
+    "no_feasible_fallback": "no selection"
+  },
+  "optional_repeat": {
+    "seed": 448,
+    "pair": "incumbent and first ranked non-incumbent",
+    "role": "descriptive only"
+  }
+}

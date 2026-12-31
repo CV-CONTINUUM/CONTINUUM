@@ -1,0 +1,19 @@
+{
+  "selected_architecture": "yolo26m",
+  "previous_incumbent": "yolo26s",
+  "source": "Completed CONTINUUM subset screen, seed 447, 997 training frames, 750 validation frames",
+  "trained_AP50_gain_pp": 6.73256,
+  "trained_small_AP50_gain_pp": 6.47423,
+  "timing_ratio": 1.4381,
+  "probe_960_MiB": 9740.6084,
+  "batch": 8,
+  "selection_thresholds": {
+    "min_gain_pp_either": 3,
+    "max_time_ratio_exclusive": 2,
+    "require_960_fit": true
+  },
+  "AP50_drops": 6,
+  "small_AP50_gains": 4,
+  "second_seed_run": false,
+  "role": "Architecture fixed before full grid. Selection uses validation only."
+}

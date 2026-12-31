@@ -1,0 +1,94 @@
+{
+  "study": "CONTINUUM-03-held-out-v1 / addendum A",
+  "parent_protocol_sha256": "ded7f34a6b17190e4f524b7f766d60b873efbed019438fbe4d26ffaef0aafa7c",
+  "role": "Internal commitment before either held-out evaluation. Parent scope, two checkpoints, test masks, association, display thresholds, point estimator, baselines and decision rule remain unchanged. No external registration.",
+  "scenes": {
+    "source": "Dendorfer et al., MOTChallenge, Table 9, https://arxiv.org/pdf/2010.07548#page=28",
+    "MOT17-13": [
+      "validation",
+      "moving",
+      25,
+      0.24
+    ],
+    "MOT17-04": [
+      "held out",
+      "static",
+      30,
+      0.2
+    ],
+    "MOT17-09": [
+      "held out",
+      "static",
+      30,
+      0.2
+    ],
+    "columns": [
+      "role",
+      "camera",
+      "fps",
+      "six_frames_seconds"
+    ],
+    "scope": "Image-plane motion can include camera motion. Two static test cameras do not establish generalization to unseen moving cameras or isolate a camera-motion effect. Each camera has a different viewpoint and density. Use actual gap lengths."
+  },
+  "interval": {
+    "scope": "Per scene, Y3 epoch 1, B2, one second. Output pooled and separately for each mask. Other checkpoints and lengths are secondary.",
+    "statistic": "v1 Delta in percentage points. Use original pre-filter TP/FP matched labels, exclude ignored rows and keep skipped or empty bursts as zero-count arrays. For each offset j, compute P_j from all scored boxes in that resample. K_j is retained scored count. Delta=100*(retained TP - sum(K_j * P_j)) / sum(K_j). Zero-weight offsets contribute zero. Do not use post-rematch metrics here.",
+    "sampling": "Group by gap number, the generator temporal block 1 to 6. Take six draws with replacement. All estimates and fixed labels move with their burst. Each pooled draw uses identical multiplicities across the three seed masks so repeated timestamps stay together. Recompute the pooled reference weights and precision for every draw. No pooling across scenes.",
+    "enumeration": "All 6^6 = 46656 equally likely ordered draws. Equivalent frequency vectors are weighted by their exact multiplicities. No random seed or simulation error.",
+    "interval": "Descriptive central 95% bootstrap percentile range, linear quantiles 0.025 and 0.975. Undefined draws with no retained scored boxes are excluded and counted. If none remain, report NA. These intervals measure sensitivity to time blocks, not population uncertainty.",
+    "rows": [
+      "scene",
+      "checkpoint",
+      "gap length",
+      "mask or pooled",
+      "retained scored N",
+      "retained TP",
+      "all scored N",
+      "fixed kept precision",
+      "time reference",
+      "difference pp",
+      "lower pp",
+      "upper pp",
+      "valid draws",
+      "undefined draws"
+    ],
+    "interpretation": "Keep original criterion: positive defined point contrast on each scene to call direction consistent. No interval sign gate, hypothesis test or equivalence claim. Report rematched precision, recall and fraction shown separately."
+  },
+  "additional_detector": {
+    "maximum": 1,
+    "priority": "secondary only",
+    "permitted_source": "original complete 02A.2 and 02A.3 screening blocks by the pretest freeze. Use all such blocks. Do not use results obtained after the freeze.",
+    "blocks": "Include Y4 and Y5 together if complete, Y6 once if complete, and Y7 through Y26 as one complete merged screening block. Require the original training split, seed 447, 10 epochs, six common evaluations, same evaluator and all 750 frames of scene 13. No repeat seeds, sub-epoch rows, 02A.4, 02A.5 or size studies. Record exclusions. If no complete block omit secondary.",
+    "epochs": [
+      1,
+      2,
+      3,
+      5,
+      7,
+      10
+    ],
+    "ordering": [
+      "descending AP50_95",
+      "descending AP50",
+      "earlier human epoch",
+      "smaller imgsz",
+      "lexicographic run ID"
+    ],
+    "scoring": "Use raw CSV values on [0,1] rounded to 12 decimal places for numerical comparisons. Rank all eligible rows once. Check the top row only, without fallback.",
+    "Y3_val_AP50_95": 0.41408678141271316,
+    "Y3_clean_HOTA": 0.39461779372293604,
+    "gate": "Strictly higher AP50_95 than Y3 and at least Y3 clean HOTA on scene 13 with Notebook 03 fixed ByteTrack and TrackEval, native 25 fps, all 750 intact frames. No threshold search. A failure or missing checkpoint, proof, or hash excludes the branch.",
+    "before_opening": "Save the inclusion or exclusion receipt, UTC cutoff, score files and their hashes, and if admitted record the SHA-256 of the actual checkpoint bytes, identity, inference settings and clean validation evidence. Verify hashes before inference. No amendment based on either held-out scene.",
+    "run": "Mirror v1 on both scenes and report separately. Set imgsz to the winning row at the recorded size. Keep Y3 and Z960 as specified. Secondary results cannot change the primary conclusion."
+  },
+  "offline": {
+    "status": "Optional and exploratory. Default off until a separate validation-only specification and weights hash are signed off before either held-out scene opens.",
+    "comparison": "RIFE minus M1, both offline, Y3 epoch 1 at 960. Identical observed frames and masks. Use both endpoints only, for hidden offset j=1..k at fractional time j/(k+1). M1 interpolates eligible track boxes. RIFE reconstructs frames, followed by fresh Y3 inference and independent tracker replay. Never use hidden pixels or labels in either recovery. Do not use B1 or B2 as the head-to-head comparator.",
+    "readout": "Compare gap F1 (RIFE minus M1) by mask then average paired differences per scene and duration. Preserve counts of scored predictions, TP, FP, FN, precision, recall, count MAE vs labels, Hold, and full tracking metrics. Report right-endpoint wait and compute time separately. Do not tune or exclude bursts after scoring.",
+    "pretest": "Record implementation and commit, checkpoint sha256, exact time interpolation implementation, image transforms, precision, inference and tracker settings. If absent omit RIFE. Never choose the branch after either test has begun."
+  },
+  "code_sha256": {
+    "burst_interval.py": "0fa337a0984239151c90479f24f27db8d280da8b146ebf37718bde5cd4472f45",
+    "selection.py": "8d3093b65c28b7fa5a43ce80e5bc6dd6eb92fa2e22d42d6de0058201206a223f"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "layout": "04-v4",
+  "record": "16110648aceb94adb2740ec713288f0d2af510a002d5ddb4d5bc142fd7b11b2e",
+  "scenes": {
+    "MOT17-04": {
+      "detectors": {
+        "Y11": {
+          "imgsz": 960,
+          "raw_sha256": "73df3a3b630ec3703c06c66799ef3f0a1e1893a1ee1ac76cc37d3faaba248e5b",
+          "result_sha256": "e9a23323c8858024841b3436c80224f7c983b1da1fcd0b8db06afc3e24fea406",
+          "weight_sha256": "087125e5fe56dfc3ca16b6214f6865f5c3bb0b8af2c987d6669893adadf42fb6"
+        },
+        "Y3": {
+          "imgsz": 960,
+          "raw_sha256": "f4954cbca6bee17f86acdcfbf8c0ec8d5f0a2d356c2811d8d53d880e5fcbbee6",
+          "result_sha256": "cb596737a8b4251c0e3e5a8620d9bb180b4eb6d839cd7a334a9c07f161370132",
+          "weight_sha256": "652fe4cb14f694d90f325fe5c963364b90851f0138c46ac87c8d9604bb597854"
+        },
+        "Z960": {
+          "imgsz": 960,
+          "raw_sha256": "20e7f469a2dbf39003142bfdaf1a3a1079f24e1577c264e69712e933ec9730d5",
+          "result_sha256": "ee7452a430838f28aee254f47c6b8e16787cdc343a6c2f77678211980b626208",
+          "weight_sha256": "401cea9ab23ad19246ff7744859816bc599f350e93c9dd30367b6f0a0745d0b7"
+        }
+      },
+      "primary_sha256": "6c4e1bbd7bff6a43ee9e9d7875869f6e31d4992a9d9f74e45e62fb9493bcacac"
+    },
+    "MOT17-09": {
+      "detectors": {
+        "Y11": {
+          "imgsz": 960,
+          "raw_sha256": "6c2be381350f46bb654338e8aad40dbdb896a391b8aea621021724e50bc5318f",
+          "result_sha256": "4c7ea3edaed05fa9981acf754b0db55ee7c0b9a232f01cd83eefc7b8a1f6ac97",
+          "weight_sha256": "087125e5fe56dfc3ca16b6214f6865f5c3bb0b8af2c987d6669893adadf42fb6"
+        },
+        "Y3": {
+          "imgsz": 960,
+          "raw_sha256": "56cd58c8260f79332235d88a07c627139e53f1e9423fd73fe64c98245537b8a4",
+          "result_sha256": "c6c965df59cf0b6b1864bd3e1dedfb1175b45093298834c5b2e0c1e5ff4e17b3",
+          "weight_sha256": "652fe4cb14f694d90f325fe5c963364b90851f0138c46ac87c8d9604bb597854"
+        },
+        "Z960": {
+          "imgsz": 960,
+          "raw_sha256": "b0e88e7010220f2b08c8dcf352d237ebfb0248211511ad2a75a24b2d6e9cdaf7",
+          "result_sha256": "074c9055a4a91d96c832f8cf16ba2e10515e55496b058507863e0a4c817ee6ad",
+          "weight_sha256": "401cea9ab23ad19246ff7744859816bc599f350e93c9dd30367b6f0a0745d0b7"
+        }
+      },
+      "primary_sha256": "b103560c27cdfde862e8fb74ff9d69ff4f3fb998c83eba2ed6a08889f065c1b0"
+    }
+  }
+}

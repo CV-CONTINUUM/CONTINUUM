@@ -1,0 +1,10 @@
+{
+  "copies": {
+    "02": "MOT17/train/MOT17-02-FRCNN/",
+    "05": "MOT17/train/MOT17-05-FRCNN/",
+    "10": "MOT17/train/MOT17-10-FRCNN/",
+    "11": "MOT17/train/MOT17-11-FRCNN/",
+    "13": "MOT17/train/MOT17-13-FRCNN/"
+  },
+  "fingerprint": "b92200efb849ab57564fa1a3e0114b727bea62dc6be05999f7f700fa1c772ff8"
+}

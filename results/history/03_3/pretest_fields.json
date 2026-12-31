@@ -1,0 +1,42 @@
+{
+  "addendum_sha256": "945e12a5fc3cbfa25e0fbab396be86adbfb81ebfa37160a8b059cf9240cc5b97",
+  "completed_blocks": [
+    "Y4\u2013Y5",
+    "Y6",
+    "Y7\u2013Y26"
+  ],
+  "excluded_blocks_and_reasons": [],
+  "extension": {
+    "AP50": 0.750239003768,
+    "AP50_95": 0.41956514569,
+    "checkpoint_sha256": "087125e5fe56dfc3ca16b6214f6865f5c3bb0b8af2c987d6669893adadf42fb6",
+    "clean_HOTA": 0.3977023222140503,
+    "epoch": 2,
+    "imgsz": 960,
+    "include": true,
+    "predict_kwargs": {
+      "classes": [
+        0
+      ],
+      "conf": 0.001,
+      "device": 0,
+      "half": false,
+      "imgsz": 960,
+      "iou": 0.7,
+      "max_det": 300,
+      "nms": false,
+      "verbose": false
+    },
+    "reason": "Secondary only. Record the validation evidence and hash before testing.",
+    "run": "Y11",
+    "seed": 447,
+    "tracking_evidence_sha256": "251faeed2488193c4c41d348fc16a065fb9276564449aadabfb91cbe4d7d9ec5"
+  },
+  "protocol_sha256": "ded7f34a6b17190e4f524b7f766d60b873efbed019438fbe4d26ffaef0aafa7c",
+  "utc_cutoff": "2026-12-20T16:00:00Z",
+  "validation_scores_file_sha256": [
+    "2f497b27fbc144aee2931aef16f5e43c02159aaeebe2b697643f2a9ea1f18ffa",
+    "1b3cf786e6d31663f27b622f0e6d74342b33b2e605f9afbac2641b36f9da9b8b",
+    "48bf59d75b8dd85b98bc88e7f3bba1defabcc5ba311cfd9c7ad48cd1279f3ebf"
+  ]
+}

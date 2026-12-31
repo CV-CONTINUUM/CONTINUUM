@@ -1,0 +1,211 @@
+{
+  "revision": "02C-1",
+  "winner": "Y3",
+  "architecture": "yolo26m",
+  "lr0": 3e-05,
+  "imgsz": 960,
+  "target_epoch": 1,
+  "comparison_epochs": [
+    1,
+    10
+  ],
+  "settings": {
+    "epochs": 10,
+    "batch": 8,
+    "workers": 2,
+    "device": 0,
+    "optimizer": "AdamW",
+    "lrf": 0.1,
+    "cos_lr": false,
+    "warmup_epochs": 0.5,
+    "warmup_bias_lr": 0.0,
+    "weight_decay": 0.0005,
+    "seed": 447,
+    "deterministic": true,
+    "patience": 0,
+    "mosaic": 0.0,
+    "mixup": 0.0,
+    "close_mosaic": 0,
+    "cache": false,
+    "val": false,
+    "amp": true,
+    "cls_remap": true,
+    "plots": false,
+    "save": true,
+    "save_period": 1
+  },
+  "selection": [
+    "max trained validation AP50_95",
+    "max AP50",
+    "earlier epoch",
+    "run ID"
+  ],
+  "grid_protocol": {
+    "revision": "26m-full-1",
+    "architecture": "yolo26m",
+    "pretrained": "yolo26m.pt",
+    "versions": {
+      "torch": "2.14.1+cu130",
+      "ultralytics": "8.4.241",
+      "coco": "2.0.11"
+    },
+    "gpu": "Tesla T4",
+    "settings": {
+      "epochs": 10,
+      "batch": 8,
+      "workers": 2,
+      "device": 0,
+      "optimizer": "AdamW",
+      "lrf": 0.1,
+      "cos_lr": false,
+      "warmup_epochs": 0.5,
+      "warmup_bias_lr": 0.0,
+      "weight_decay": 0.0005,
+      "seed": 447,
+      "deterministic": true,
+      "patience": 0,
+      "mosaic": 0.0,
+      "mixup": 0.0,
+      "close_mosaic": 0,
+      "cache": false,
+      "val": false,
+      "amp": true,
+      "cls_remap": true,
+      "plots": false,
+      "save": true,
+      "save_period": 1
+    },
+    "eval_epochs": [
+      1,
+      2,
+      3,
+      5,
+      7,
+      10
+    ],
+    "rates": {
+      "Y1": 0.0001,
+      "Y2": 3e-05
+    },
+    "imgsz": {
+      "Y1": 640,
+      "Y2": 640,
+      "Y3": 960,
+      "Z640": 640,
+      "Z960": 960
+    },
+    "train": [
+      "02",
+      "05",
+      "10",
+      "11"
+    ],
+    "validation": [
+      "13"
+    ],
+    "test_excluded": [
+      "04",
+      "09"
+    ],
+    "train_images": 2991,
+    "validation_images": 750,
+    "policy": "A, marked class 1",
+    "seed": 447,
+    "subset_check": "338612ca1ef5a75e4464ebd91d7d2510928cd72c3dffab1b8e67422a33aad6e2",
+    "eval_batch": 8,
+    "nms": false,
+    "conf": 0.001,
+    "iou": 0.7,
+    "classes": [
+      0
+    ],
+    "max_det": 300,
+    "ap_cap": 100,
+    "ignore": [
+      2,
+      7,
+      8,
+      12
+    ],
+    "height_px": [
+      50,
+      100
+    ],
+    "selection": [
+      "max AP50_95",
+      "max AP50",
+      "earliest epoch",
+      "smaller imgsz",
+      "run name"
+    ],
+    "Y3": "Use the rate from the best scheduled checkpoint of Y1 and Y2. Start from COCO."
+  },
+  "grid_bests": {
+    "Y": "652fe4cb14f694d90f325fe5c963364b90851f0138c46ac87c8d9604bb597854",
+    "F": "97bd9aa6839731b5f7cd9734de1a990c9171e8633fe6de748961b57033d5b6d3"
+  },
+  "grid_scores": [
+    {
+      "run": "Y3",
+      "epoch": 1,
+      "lr0": 3e-05,
+      "AP50_95": 0.41408678141271316,
+      "AP50": 0.748364180551929
+    },
+    {
+      "run": "Y2",
+      "epoch": 1,
+      "lr0": 3e-05,
+      "AP50_95": 0.351513043318062,
+      "AP50": 0.6869066114681462
+    },
+    {
+      "run": "Y1",
+      "epoch": 1,
+      "lr0": 0.0001,
+      "AP50_95": 0.3124323379311239,
+      "AP50": 0.6335225325255284
+    },
+    {
+      "run": "F3",
+      "epoch": 1,
+      "lr0": 1e-05,
+      "AP50_95": 0.11725391976406567,
+      "AP50": 0.31798353997346657
+    },
+    {
+      "run": "F2",
+      "epoch": 1,
+      "lr0": 3e-05,
+      "AP50_95": 0.10115950789381362,
+      "AP50": 0.29319177309135963
+    },
+    {
+      "run": "F1",
+      "epoch": 1,
+      "lr0": 0.0001,
+      "AP50_95": 0.075942971967102,
+      "AP50": 0.2256199934087823
+    }
+  ],
+  "dataset": "b92200efb849ab57564fa1a3e0114b727bea62dc6be05999f7f700fa1c772ff8",
+  "source": {
+    "model": "yolo26m",
+    "sha256": "401cea9ab23ad19246ff7744859816bc599f350e93c9dd30367b6f0a0745d0b7"
+  },
+  "subset_keys": {
+    "25": "a9f0c1c6b9e1bef7c1f4225d37794d628b5e52f1d7597ace649ec1a6a01512ad",
+    "50": "9b37ffe3042a2d0b2aa37be98e8feb2658414d11aeaa5a1f78a30561821b19ce",
+    "100": "b40b87f44c970c560ad702e641c71f7d4a7ab87a685850ea6101a55210c30b34"
+  },
+  "training_probe": "all 748 frames in the 25% training set",
+  "validation": "MOT17-13, all 750 frames",
+  "gpu": "Tesla T4",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "coco": "2.0.11",
+    "ultralytics": "8.4.241"
+  },
+  "seed": 447
+}

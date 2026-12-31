@@ -1,0 +1,8 @@
+record_id,code_cell,component,version_or_device
+N78,3,GPU,Tesla T4
+N78,10,Python,3.13.18
+N78,10,torch,2.14.1+cu130
+N78,10,ultralytics,8.4.241
+N78,2,torchmetrics,
+N78,2,pycocotools,
+N78,2,lap,

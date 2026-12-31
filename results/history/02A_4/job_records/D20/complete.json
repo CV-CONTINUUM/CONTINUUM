@@ -1,0 +1,45 @@
+{
+  "job": {
+    "run": "D20",
+    "parent": "Y3",
+    "change": "11922 images",
+    "fixed_epoch": 3,
+    "settings": {
+      "epochs": 3,
+      "batch": 8,
+      "workers": 2,
+      "device": 0,
+      "optimizer": "AdamW",
+      "lrf": 0.1,
+      "cos_lr": false,
+      "warmup_epochs": 0.5,
+      "warmup_bias_lr": 0.0,
+      "weight_decay": 0.0005,
+      "seed": 447,
+      "deterministic": true,
+      "patience": 0,
+      "mosaic": 0.0,
+      "mixup": 0.0,
+      "close_mosaic": 0,
+      "cache": false,
+      "val": false,
+      "amp": true,
+      "cls_remap": true,
+      "plots": false,
+      "save": true,
+      "save_period": 1,
+      "imgsz": 960,
+      "lr0": 3e-05
+    }
+  },
+  "grid": "9c152bfc86676ca0888d540a28208d037b00c25cfe37cea53066b75b7b81efb3",
+  "hashes": {
+    "settings.json": "766eb363df99a6ed5412ea88836e2d972780be12fe7d661756d8ca14bd3fc281",
+    "versions.json": "902606f283847e0bb7460979fc76d303468cf5486b545e95a7e4433071bef7bb",
+    "selected.pt": "b8a5013ef69858515c5d8c89d8fef0fc298b7561be9ed4cdc73e3408a59d5209",
+    "scores.csv": "388070e4b1eefd98383874d5efcb51fa842725c4f88c208a081c8859c4372605",
+    "history.csv": "9d2ca29d8e882a55426c45d7d9ba2ac54fff2a01f05785740e991f893b9e2eeb",
+    "results.csv": "72c3642bc40941eaf5f2c4b5babc349c9286b916bb368a0ba9533fa2869e2048"
+  },
+  "retained_epoch": 3
+}

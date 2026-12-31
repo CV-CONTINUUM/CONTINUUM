@@ -1,0 +1,22 @@
+{
+  "complete": true,
+  "training_ap_complete": true,
+  "selection": "Y3",
+  "common_epoch": 1,
+  "full_training_reused": true,
+  "trained_percentages": [
+    25,
+    50
+  ],
+  "original_sha256": "652fe4cb14f694d90f325fe5c963364b90851f0138c46ac87c8d9604bb597854",
+  "grid_files": {
+    "Y": {
+      "name": "grid_review.zip",
+      "sha256": "9c152bfc86676ca0888d540a28208d037b00c25cfe37cea53066b75b7b81efb3"
+    },
+    "F": {
+      "name": "faster_rcnn_review.zip",
+      "sha256": "3a6e76c556a46f4c2edea1ce1073ae7f75c34a2996f04bda40caaaa5488b49f2"
+    }
+  }
+}

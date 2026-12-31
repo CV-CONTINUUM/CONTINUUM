@@ -1,0 +1,4 @@
+run,pct,session,gpu,epoch_start,epoch_end,epochs,optimizer_steps,train_seconds,peak_allocated_MiB,source
+Y11,25,S07,Tesla T4,1,10,10,126,442.86694881999983,6148.611328125,02C.2
+Y11,50,S07,Tesla T4,1,10,10,251,871.673911414,6223.49267578125,02C.2
+Y11,100,S08,Tesla T4,1,10,10,501,1626.3229105599985,,02A.3

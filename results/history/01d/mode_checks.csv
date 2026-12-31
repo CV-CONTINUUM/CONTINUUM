@@ -1,0 +1,13 @@
+model,state,backend_end2end,backend_model_end2end,original_model_end2end,predictor_nms,predictor_end2end,iou_invariant,cap_probe_informative,cap_ok,restored_config_ok,mode_ok
+yolo11n,zero_shot,False,False,False,,,False,True,True,True,True
+yolo11n,trained,False,False,False,,,False,True,True,True,True
+yolo11s,zero_shot,False,False,False,,,False,True,True,True,True
+yolo11s,trained,False,False,False,,,False,True,True,True,True
+yolo11m,zero_shot,False,False,False,,,False,True,True,True,True
+yolo11m,trained,False,False,False,,,False,True,True,True,True
+yolo26n,zero_shot,True,True,False,False,,True,True,True,True,True
+yolo26n,trained,True,True,False,False,,True,True,True,True,True
+yolo26s,zero_shot,True,True,False,False,,True,True,True,True,True
+yolo26s,trained,True,True,False,False,,True,True,True,True,True
+yolo26m,zero_shot,True,True,False,False,,True,True,True,True,True
+yolo26m,trained,True,True,False,False,,True,True,True,True,True

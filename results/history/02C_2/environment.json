@@ -1,0 +1,9 @@
+{
+  "gpu": "Tesla T4",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "ultralytics": "8.4.241",
+    "coco": "2.0.11"
+  }
+}

@@ -1,0 +1,409 @@
+{
+  "revision": "02A.5-Y3-Y11-1",
+  "eval_epochs": [
+    1,
+    2,
+    5,
+    10
+  ],
+  "grid": "9c152bfc86676ca0888d540a28208d037b00c25cfe37cea53066b75b7b81efb3",
+  "source": {
+    "model": "yolo26m",
+    "sha256": "401cea9ab23ad19246ff7744859816bc599f350e93c9dd30367b6f0a0745d0b7"
+  },
+  "jobs": {
+    "CV02_Y3": {
+      "run": "CV02_Y3",
+      "parent": "Y3",
+      "held": "02",
+      "train": [
+        "05",
+        "10",
+        "11"
+      ],
+      "change": "Leave one training scene out",
+      "fixed_epoch": 1,
+      "eval_epochs": [
+        1,
+        2,
+        5,
+        10
+      ],
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0005,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.0,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 960,
+        "lr0": 3e-05
+      }
+    },
+    "CV02_Y11": {
+      "run": "CV02_Y11",
+      "parent": "Y11",
+      "held": "02",
+      "train": [
+        "05",
+        "10",
+        "11"
+      ],
+      "change": "Leave one training scene out",
+      "fixed_epoch": 2,
+      "eval_epochs": [
+        1,
+        2,
+        5,
+        10
+      ],
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0005,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.5,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 960,
+        "lr0": 1e-05,
+        "freeze": 5
+      }
+    },
+    "CV05_Y3": {
+      "run": "CV05_Y3",
+      "parent": "Y3",
+      "held": "05",
+      "train": [
+        "02",
+        "10",
+        "11"
+      ],
+      "change": "Leave one training scene out",
+      "fixed_epoch": 1,
+      "eval_epochs": [
+        1,
+        2,
+        5,
+        10
+      ],
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0005,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.0,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 960,
+        "lr0": 3e-05
+      }
+    },
+    "CV05_Y11": {
+      "run": "CV05_Y11",
+      "parent": "Y11",
+      "held": "05",
+      "train": [
+        "02",
+        "10",
+        "11"
+      ],
+      "change": "Leave one training scene out",
+      "fixed_epoch": 2,
+      "eval_epochs": [
+        1,
+        2,
+        5,
+        10
+      ],
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0005,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.5,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 960,
+        "lr0": 1e-05,
+        "freeze": 5
+      }
+    },
+    "CV10_Y3": {
+      "run": "CV10_Y3",
+      "parent": "Y3",
+      "held": "10",
+      "train": [
+        "02",
+        "05",
+        "11"
+      ],
+      "change": "Leave one training scene out",
+      "fixed_epoch": 1,
+      "eval_epochs": [
+        1,
+        2,
+        5,
+        10
+      ],
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0005,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.0,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 960,
+        "lr0": 3e-05
+      }
+    },
+    "CV10_Y11": {
+      "run": "CV10_Y11",
+      "parent": "Y11",
+      "held": "10",
+      "train": [
+        "02",
+        "05",
+        "11"
+      ],
+      "change": "Leave one training scene out",
+      "fixed_epoch": 2,
+      "eval_epochs": [
+        1,
+        2,
+        5,
+        10
+      ],
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0005,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.5,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 960,
+        "lr0": 1e-05,
+        "freeze": 5
+      }
+    },
+    "CV11_Y3": {
+      "run": "CV11_Y3",
+      "parent": "Y3",
+      "held": "11",
+      "train": [
+        "02",
+        "05",
+        "10"
+      ],
+      "change": "Leave one training scene out",
+      "fixed_epoch": 1,
+      "eval_epochs": [
+        1,
+        2,
+        5,
+        10
+      ],
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0005,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.0,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 960,
+        "lr0": 3e-05
+      }
+    },
+    "CV11_Y11": {
+      "run": "CV11_Y11",
+      "parent": "Y11",
+      "held": "11",
+      "train": [
+        "02",
+        "05",
+        "10"
+      ],
+      "change": "Leave one training scene out",
+      "fixed_epoch": 2,
+      "eval_epochs": [
+        1,
+        2,
+        5,
+        10
+      ],
+      "settings": {
+        "epochs": 10,
+        "batch": 8,
+        "workers": 2,
+        "device": 0,
+        "optimizer": "AdamW",
+        "lrf": 0.1,
+        "cos_lr": false,
+        "warmup_epochs": 0.5,
+        "warmup_bias_lr": 0.0,
+        "weight_decay": 0.0005,
+        "seed": 447,
+        "deterministic": true,
+        "patience": 0,
+        "mosaic": 0.5,
+        "mixup": 0.0,
+        "close_mosaic": 0,
+        "cache": false,
+        "val": false,
+        "amp": true,
+        "cls_remap": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "imgsz": 960,
+        "lr0": 1e-05,
+        "freeze": 5
+      }
+    }
+  },
+  "shards": 2,
+  "A2_ranking": "e280efdceb3a21eb5ce443f71edeb0fc08b774bdac6576f1671c1572da437406",
+  "A3_evidence": {
+    "study": "d73bf9fc57e03fb3",
+    "screen_ranking_sha256": "47a067a73e89ede3edb743737bf2557366f45ef89882d3ac8a11f4983c19f562",
+    "screen_grid_sha256": "9c152bfc86676ca0888d540a28208d037b00c25cfe37cea53066b75b7b81efb3",
+    "base_02A2_sha256": "e447bfc57e3740138350bafcdadefbc2dfea4d7941f6940f2c917e281f93cebf",
+    "Y11_config_sha256": "e08c17a4915171a4cf6021f4f00d12a89081161632b3ca17549f913598a3a446",
+    "Y11_epoch": 2,
+    "Y11_screen_weight_sha256": "087125e5fe56dfc3ca16b6214f6865f5c3bb0b8af2c987d6669893adadf42fb6"
+  },
+  "selection": "Y11 epoch 2 minus Y3 epoch 1, fixed before fitting. No selection on folds or use for detector admission.",
+  "measures": [
+    "fixed Y11 minus Y3 AP50_95 in pp",
+    "within-camera AP50_95 range in pp",
+    "epoch 10 minus 1 in pp",
+    "same-epoch Y11 minus Y3 in pp"
+  ],
+  "aggregation": "arithmetic mean of four per-camera values",
+  "excluded": [
+    "04",
+    "09"
+  ],
+  "diagnostic_scenes": [
+    "02",
+    "05",
+    "10",
+    "11"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "mode_kwargs": {
+    "nms": false
+  },
+  "runtime_flags": {
+    "backend_end2end": true,
+    "backend_model_end2end": true,
+    "original_model_end2end": false,
+    "predictor_nms": false,
+    "predictor_end2end": null
+  },
+  "iou_invariant": true,
+  "max_det10_counts": [
+    10,
+    10,
+    2,
+    10
+  ],
+  "max_det300_counts": [
+    247,
+    171,
+    2,
+    118
+  ],
+  "cap_probe_informative": true,
+  "cap_ok": true,
+  "restored_config_ok": true,
+  "mode_ok": true
+}

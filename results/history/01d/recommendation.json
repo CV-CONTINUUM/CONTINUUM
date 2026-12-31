@@ -1,0 +1,20 @@
+{
+  "incumbent": "yolo26s",
+  "recommended_for_grid": "yolo26m",
+  "reason": "Highest-ranked challenger that passed all three checks.",
+  "highest_trained_AP50_95": "yolo26m",
+  "top_challenger": "yolo26m",
+  "all_six_trained": true,
+  "validation_only": true,
+  "seed": 447,
+  "score_epoch": 5,
+  "train_frames": 997,
+  "validation_frames": 750,
+  "resource_failures": [],
+  "failed_960": [],
+  "formal_grid_started": false,
+  "locked_scenes": [
+    "04",
+    "09"
+  ]
+}

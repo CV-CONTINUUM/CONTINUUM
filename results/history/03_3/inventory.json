@@ -1,0 +1,39 @@
+{
+  "addendum_sha256": "945e12a5fc3cbfa25e0fbab396be86adbfb81ebfa37160a8b059cf9240cc5b97",
+  "completed_blocks": [
+    "Y4–Y5",
+    "Y6",
+    "Y7–Y26"
+  ],
+  "excluded_blocks_and_reasons": [],
+  "ignored_late_merges": 0,
+  "protocol_sha256": "ded7f34a6b17190e4f524b7f766d60b873efbed019438fbe4d26ffaef0aafa7c",
+  "screen_sha256": "2f497b27fbc144aee2931aef16f5e43c02159aaeebe2b697643f2a9ea1f18ffa",
+  "sources": {
+    "02A.2": {
+      "marker_sha256": "e447bfc57e3740138350bafcdadefbc2dfea4d7941f6940f2c917e281f93cebf",
+      "protocol_sha256": "72ee84eda7ade9b29c3c8893cc9b4b2e64877514191a92303ee9caf0f67390f2",
+      "saved_utc": "2026-12-18T02:13:38+00:00",
+      "scores_sha256": "1b3cf786e6d31663f27b622f0e6d74342b33b2e605f9afbac2641b36f9da9b8b"
+    },
+    "02A.3": {
+      "marker_sha256": "bee1f6c5f103ded052a24c9aa33373960ed42e0398fa3e16e521f11869df9cc9",
+      "protocol_sha256": "0cc90bfca306d42a24504ca442fa9b0041747a812e454acac51ec00bb4d92148",
+      "saved_utc": "2026-12-20T15:33:27+00:00",
+      "scores_sha256": "48bf59d75b8dd85b98bc88e7f3bba1defabcc5ba311cfd9c7ad48cd1279f3ebf"
+    }
+  },
+  "utc_cutoff": "2026-12-20T16:00:00Z",
+  "winner": {
+    "AP50": 0.750239003768,
+    "AP50_95": 0.41956514569,
+    "checkpoint_sha256": "087125e5fe56dfc3ca16b6214f6865f5c3bb0b8af2c987d6669893adadf42fb6",
+    "epoch": 2,
+    "imgsz": 960,
+    "lr0": 1e-05,
+    "run": "Y11",
+    "scene": "MOT17-13",
+    "seed": 447,
+    "validation_frames": 750
+  }
+}

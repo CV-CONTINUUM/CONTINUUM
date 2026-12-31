@@ -1,0 +1,12 @@
+{
+  "url": "https://motchallenge.net/data/MOT20.zip",
+  "fingerprint": "c27ede5f699fd158febc0258bd3a14509691d1fb69d00cd1eac5a47a0f08a2f3",
+  "frames": {
+    "01": 429,
+    "02": 2782,
+    "03": 2405,
+    "05": 3315
+  },
+  "license": "CC BY-NC-SA 3.0",
+  "policy": "Marked pedestrians only"
+}

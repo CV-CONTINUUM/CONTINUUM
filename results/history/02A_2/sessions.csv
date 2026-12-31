@@ -1,0 +1,4 @@
+run,stage,shard,seed,gpu,session,epochs,epoch_start,epoch_end,train_seconds,optimizer_steps,peak_allocated_MiB
+Y4,02A.2,,447,Tesla T4,S02,10,1,10,1091.7538497439991,501,4632.01025390625
+Y5,02A.2,,447,Tesla T4,S02,10,1,10,2115.4269327849997,501,9828.53955078125
+Y6,02A.2,,447,Tesla T4,S02,10,1,10,2129.190005545999,501,9827.68408203125

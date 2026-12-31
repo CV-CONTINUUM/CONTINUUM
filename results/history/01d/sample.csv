@@ -1,0 +1,6 @@
+sequence,split,stride,frames,marked_boxes
+02,train,3,200,6189
+05,train,3,279,2302
+10,train,3,218,4281
+11,train,3,300,3148
+13,val,1,750,11642

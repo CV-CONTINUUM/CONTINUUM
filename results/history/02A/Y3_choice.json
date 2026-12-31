@@ -1,0 +1,9 @@
+{
+  "source_run": "Y2",
+  "epoch": 1,
+  "lr0": 3e-05,
+  "AP50_95": 0.351513043318062,
+  "AP50": 0.6869066114681462,
+  "checkpoint_sha256": "c8a6bb89fcac044cb22420eb1311c0d94dc989b384392b085c281414c514acce",
+  "initial_weights": "COCO YOLO26m"
+}

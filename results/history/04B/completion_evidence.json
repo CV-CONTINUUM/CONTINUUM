@@ -1,0 +1,17 @@
+{
+  "source": "Public summary from the 04B notebook completion output and saved archive. The original Drive completion file is not included.",
+  "executed_notebook_output_without_path": "Completed both scenes · 04B_table4_review.zip · SHA-256 f895268530046f1d2986dbe6e446e061c5bf0aa68d658c5032f571e2ed72b2d1",
+  "archive_sha256": "f895268530046f1d2986dbe6e446e061c5bf0aa68d658c5032f571e2ed72b2d1",
+  "archive_members_in_checksums": 9,
+  "provenance_sha256": "124090e125478e2fb8eef96cb213aee8e98afbf39f454188a279ce80b8998216",
+  "table4_sha256": "2c6a3c8687d3c48efa48c5297437cf78b484cbcd24b3f2d53e500b426dcdd283",
+  "first_block_recorded_utc": "2026-12-27T22:24:56.382807+00:00",
+  "completion_utc": "2026-12-27T22:41:01.970097+00:00",
+  "blocks": {
+    "MOT17-04": 17,
+    "MOT17-09": 9
+  },
+  "addendum_B_sha256": "9cf9e61cac04a3fc94aaed6636d1f639acf1fcbc54f331499b3501579b6f67cb",
+  "reviewed_notebook_sha256": "7e0d8239eeb22604342c1ed6ff548619190e7b0fc4b15ac836260f90e574a2ae",
+  "F3_state_sha256": "97bd9aa6839731b5f7cd9734de1a990c9171e8633fe6de748961b57033d5b6d3"
+}

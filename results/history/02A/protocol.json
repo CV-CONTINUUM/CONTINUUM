@@ -1,0 +1,100 @@
+{
+  "revision": "26m-full-1",
+  "architecture": "yolo26m",
+  "pretrained": "yolo26m.pt",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "ultralytics": "8.4.241",
+    "coco": "2.0.11"
+  },
+  "gpu": "Tesla T4",
+  "settings": {
+    "epochs": 10,
+    "batch": 8,
+    "workers": 2,
+    "device": 0,
+    "optimizer": "AdamW",
+    "lrf": 0.1,
+    "cos_lr": false,
+    "warmup_epochs": 0.5,
+    "warmup_bias_lr": 0.0,
+    "weight_decay": 0.0005,
+    "seed": 447,
+    "deterministic": true,
+    "patience": 0,
+    "mosaic": 0.0,
+    "mixup": 0.0,
+    "close_mosaic": 0,
+    "cache": false,
+    "val": false,
+    "amp": true,
+    "cls_remap": true,
+    "plots": false,
+    "save": true,
+    "save_period": 1
+  },
+  "eval_epochs": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    10
+  ],
+  "rates": {
+    "Y1": 0.0001,
+    "Y2": 3e-05
+  },
+  "imgsz": {
+    "Y1": 640,
+    "Y2": 640,
+    "Y3": 960,
+    "Z640": 640,
+    "Z960": 960
+  },
+  "train": [
+    "02",
+    "05",
+    "10",
+    "11"
+  ],
+  "validation": [
+    "13"
+  ],
+  "test_excluded": [
+    "04",
+    "09"
+  ],
+  "train_images": 2991,
+  "validation_images": 750,
+  "policy": "A, marked class 1",
+  "seed": 447,
+  "subset_check": "338612ca1ef5a75e4464ebd91d7d2510928cd72c3dffab1b8e67422a33aad6e2",
+  "eval_batch": 8,
+  "nms": false,
+  "conf": 0.001,
+  "iou": 0.7,
+  "classes": [
+    0
+  ],
+  "max_det": 300,
+  "ap_cap": 100,
+  "ignore": [
+    2,
+    7,
+    8,
+    12
+  ],
+  "height_px": [
+    50,
+    100
+  ],
+  "selection": [
+    "max AP50_95",
+    "max AP50",
+    "earliest epoch",
+    "smaller imgsz",
+    "run name"
+  ],
+  "Y3": "Use the rate from the best scheduled checkpoint of Y1 and Y2. Start from COCO."
+}
