@@ -17,7 +17,7 @@ AI447 Computer Vision, Jordan University of Science and Technology
 
 ### Obtain the files
 
-The AI447 upload limit is 20 MB, so the course package contains the report, the READMEs and the source code, but not the model files or sample videos (about 720 MB). They are stored with Git LFS in the project repository, https://github.com/CV-CONTINUUM/CONTINUUM, with a backup copy on Google Drive: [PASTE DRIVE LINK HERE]. If you downloaded the weights by hand from either place, put `Y3.pt`, `Y11.pt` and `F3.pth` in `DEMO/weights` and the two sample videos in `DEMO/samples`, then continue to **Check the download**. Otherwise clone the repository as shown next, which places every file correctly.
+The AI447 upload limit is 20 MB, so the course package contains the report, the READMEs and the source code, but not the model files or sample videos (about 720 MB). They are stored with Git LFS in the project repository, https://github.com/CV-CONTINUUM/CONTINUUM, with a backup copy of the three model files on Google Drive: https://drive.google.com/drive/folders/1n5s5DhuiSsLMucZ6Mf_b6Bq2t98smPSQ?usp=sharing. If you downloaded the weights by hand from either place, put `Y3.pt`, `Y11.pt` and `F3.pth` in `DEMO/weights` and the two sample videos in `DEMO/samples`, then continue to **Check the download**. Otherwise clone the repository as shown next, which places every file correctly.
 
 To clone from GitHub, install [Git](https://git-scm.com/downloads) and [Git LFS](https://git-lfs.com/). Open a terminal in the parent folder where you want the project and run the following commands.
 
