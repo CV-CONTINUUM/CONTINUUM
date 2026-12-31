@@ -1,0 +1,52 @@
+{
+  "platform": "Linux",
+  "architecture": "x86_64",
+  "torch": "2.9.1+cpu",
+  "threads": 8,
+  "ultralytics": "8.4.241",
+  "input": "bus.jpg",
+  "input_size": "YOLO 960, F3 640 / 1024",
+  "threshold": 0.25,
+  "warmup": 2,
+  "models": [
+    {
+      "model": "YOLO26m \u00b7 Y3",
+      "hardware": "cpu",
+      "boxes": 4,
+      "ms": [
+        460.01,
+        457.08,
+        498.95,
+        544.05,
+        514.37
+      ],
+      "median_ms": 498.95
+    },
+    {
+      "model": "YOLO26m \u00b7 Y11",
+      "hardware": "cpu",
+      "boxes": 4,
+      "ms": [
+        467.1,
+        458.8,
+        529.38,
+        579.93,
+        545.32
+      ],
+      "median_ms": 529.38
+    },
+    {
+      "model": "Faster R-CNN \u00b7 F3",
+      "hardware": "cpu",
+      "boxes": 3,
+      "ms": [
+        314.47,
+        303.22,
+        256.53,
+        251.47,
+        240.04
+      ],
+      "median_ms": 256.53
+    }
+  ]
+}

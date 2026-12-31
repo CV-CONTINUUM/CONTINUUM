@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CONTINUUM · Tracking studio</title>
+<style>
+body{margin:0;background:#0c1117}
+iframe{border:0;position:fixed;inset:0;width:100%;height:100%;background:#0c1117}
+iframe[inert]{opacity:0;pointer-events:none;z-index:-1}
+</style>
+<body><script>
+const names={scene:'Simulation',file:'Uploads',camera:'Webcam',online:'Live feeds',sample:'Sample photo'};
+const pages=new Map(),activity=new Map();let active='scene';
+function render(){
+ for(const [key,f] of pages){
+  if(f.contentWindow?.reflectActivity)f.contentWindow.reflectActivity(activity);
+ }
+}
+function report(key,value){
+ if(activity.get(key)===value)return;
+ activity.set(key,value);render()
+}
+function stopSource(key){
+ if(['camera','online'].includes(key))pages.get(key)?.contentWindow.stopSource()
+}
+function openPage(key,settings){
+ if(!Object.hasOwn(names,key))return;
+ active=key;
+ if(!pages.has(key)){
+  const f=document.createElement('iframe');
+  f.title=names[key];f.allow='camera; display-capture; autoplay';
+  f.src='/page?view='+key;f.dataset.page=key;
+  f.startSettings=settings;pages.set(key,f);document.body.append(f)
+ }else if(key==='sample')pages.get(key).contentWindow.loadSample?.(settings)
+ for(const [id,f] of pages){
+  f.inert=id!==key;f.setAttribute('aria-hidden',String(f.inert));
+ }
+ const win=pages.get(key).contentWindow;
+ win.focus();win.restoreView?.();render()
+}
+function openHome(){
+ if(!pages.has('scene')){
+  openPage('scene');
+  const f=pages.get('scene');
+  f.addEventListener('load',()=>f.contentWindow?.showHome?.(),{once:true});
+ }else{
+  openPage('scene');
+  pages.get('scene').contentWindow?.showHome?.();
+ }
+}
+function syncTheme(theme){
+ for(const f of pages.values())f.contentWindow?.setTheme?.(theme)
+}
+openPage('scene');
+</script></body></html>

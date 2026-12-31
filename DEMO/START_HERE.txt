@@ -1,0 +1,31 @@
+﻿CONTINUUM Studio v6.1   |   AI447   |   Pedestrian tracking
+
+Start on Windows
+1. Extract the entire folder. Leave the three models in weights.
+2. Install Python 3.12 with pip and the Python launcher if needed.
+3. Finish any other Studio session. Stop the old server with Ctrl+C.
+4. Double-click start_windows.bat and stay online during first setup.
+5. Keep the terminal open. The app opens at http://127.0.0.1:8765.
+
+Watch the crossing
+Press Play once. The camera cuts out, then the video returns on its own.
+The bar shows how much of the one-second interruption has passed.
+
+Inspect the same cut at your own pace
+1. Choose Step through the cut. Four estimates remain at frame 6.
+2. Choose Advance one frame. The last count is five. No boxes remain.
+3. Choose Reveal people. The walkers are still there in the script.
+4. Choose Restore the video. The camera can see the crossing again.
+
+The animation illustrates the rule. The findings below the player and
+the Study results panel come from separate experiments on MOT17.
+
+Try a real input
+In Simulation, choose Try a real photo. Then choose Upload to analyse
+a short clip of your own. Select the model before pressing Analyse video.
+Webcam and Live feed require permission. Stop them when finished.
+
+If you only see the simulation, open the app through the launcher.
+See README.md for camera controls, export, macOS and Linux setup.
+Save your results before closing. In the terminal press Ctrl+C to quit.
+MODEL WEIGHTS: Keep one complete weights folder (Y3.pt, Y11.pt, F3.pth) in any sibling CONTINUUM project folder. New releases automatically reuse it, so you do not need to copy the large model files into every update.
