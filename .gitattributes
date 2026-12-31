@@ -6,3 +6,4 @@
 *.svg text eol=lf
 DEMO/weights/*.pt filter=lfs diff=lfs merge=lfs -text
 DEMO/weights/*.pth filter=lfs diff=lfs merge=lfs -text
+DEMO/samples/*.mp4 filter=lfs diff=lfs merge=lfs -text
