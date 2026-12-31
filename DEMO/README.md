@@ -1,122 +1,127 @@
-# CONTINUUM Studio v6.1
+# CONTINUUM Studio
 
-**Pedestrian tracking during video interruptions**  
-AI447 Computer Vision · Lama Fathi Emran and Ayah Mohammad Batayneh
+**Pedestrian detection, tracking and counting during video interruptions**
 
-Studio lets you compare pedestrian detectors, interrupt a video and inspect which estimated positions remain visible. The local application includes the three trained checkpoints, the browser interface with Motion assist v4 and a sample photograph. The research notebooks and evaluation archives are separate.
+Lama Fathi Emran and Ayah Mohammad Batayneh  
+AI447 Computer Vision, Jordan University of Science and Technology
 
-## Start the local application
+[Open the hosted application](https://huggingface.co/spaces/AyaBataineh/continuum-demo) · [Return to the project](../README.md) · [See the research results](../results/README.md)
 
-1. Extract the entire ZIP into a new folder. Both HTML files, the launchers and the weights folder must stay together. The crossing opens first.
-2. Install Python 3.12 with pip. On Windows include the Python launcher, available as the `py` command. Keep an internet connection for the initial dependency installation and allow several gigabytes of free disk space.
-3. Use the launcher for your system. It creates a project environment in `.venv`, installs `requirements.txt` when needed and starts the server.
+## Choose how to run
 
-| System | In the folder containing server.py |
-| --- | --- |
+- **Quick demonstration.** Open the Hugging Face Space and choose **Simulation**. The application runs on a remote server. Use the built-in examples or material you have permission to process there. A status label inside Studio can say “Local” even on the Space. Check the browser address to tell where you are running.
+- **New or private footage.** Start the local application below. Use the loopback address on your own computer. The default launcher runs inference there. CPU inference works, though a short video can take several minutes.
+- **Offline illustration.** Open `CONTINUUM.html` directly from an extracted folder. The guided crossing and study results work without Python. Real detector analysis requires a running server.
+
+## Run Studio on your computer
+
+### Obtain the files
+
+The AI447 upload limit is 20 MB, so the course package contains the report, the READMEs and the source code, but not the model files or sample videos (about 720 MB). They are stored with Git LFS in the project repository, https://github.com/CV-CONTINUUM/CONTINUUM, with a backup copy on Google Drive: [PASTE DRIVE LINK HERE]. If you downloaded the weights by hand from either place, put `Y3.pt`, `Y11.pt` and `F3.pth` in `DEMO/weights` and the two sample videos in `DEMO/samples`, then continue to **Check the download**. Otherwise clone the repository as shown next, which places every file correctly.
+
+To clone from GitHub, install [Git](https://git-scm.com/downloads) and [Git LFS](https://git-lfs.com/). Open a terminal in the parent folder where you want the project and run the following commands.
+
+```bash
+git lfs install
+git clone https://github.com/CV-CONTINUUM/CONTINUUM.git
+cd CONTINUUM
+git lfs pull
+cd DEMO
+```
+
+If you already cloned the project in GitHub Desktop, fetch and pull the latest changes. Choose **Repository → Open in Terminal** or the shell option shown on your system. Run `git lfs install` and `git lfs pull` in that clone, then open `DEMO`. An extracted source ZIP has no Git history, so use a clone for these commands.
+
+### Check the download
+
+Keep the subfolders and filenames intact. The launchers, `Studio.html`, `CONTINUUM.html`, `bus.jpg`, Python files and `requirements.txt` belong beside `server.py`.
+
+| Relative path inside DEMO | Expected bytes | Purpose |
+|---|---:|---|
+| `weights/Y3.pt` | 218,554,159 | Primary tracking detector |
+| `weights/Y11.pt` | 208,716,140 | Alternative YOLO detector |
+| `weights/F3.pth` | 76,020,849 | Faster R-CNN detector |
+| `samples/sample_original.mp4` | 184,375,654 | Original video for a new analysis |
+| `samples/sample_processed.mp4` | 34,057,210 | Precomputed replay |
+
+A file of about 130 bytes is a Git LFS pointer. Fetch the full files from GitHub (`git lfs pull`, or the **Download** button on each file) or from the Drive copy before launching. If GitHub reports a bandwidth or quota error, use the Drive copy. Studio verifies all three model files at startup. The replay also needs `samples/sample_tracks.csv` and `samples/sample_summary.json`.
+
+### Start the server
+
+1. Install [Python 3.12](https://www.python.org/downloads/) with pip. On Windows include the Python launcher and verify `py -3.12 --version`. On macOS or Linux check `python3.12 --version`. Linux also needs Python's virtual environment support.
+2. Allow several gigabytes of free space and stay online for the first installation. Open the folder containing `server.py` and use the launcher for your system.
+
+| System | Launch from DEMO |
+|---|---|
 | Windows | Double-click `start_windows.bat`. |
-| macOS | In Terminal run `bash start_mac.command`. |
-| Linux | In a terminal run `bash start_linux.sh`. |
+| macOS | Open Terminal here and run `bash start_mac.command`. |
+| Linux | Open a terminal here and run `bash start_linux.sh`. |
 
-4. Leave the terminal open. If the browser does not open, visit [Studio on this computer](http://127.0.0.1:8765). Choose **Webcam** and look for **Local · 3 detectors** and **Motion assist**. The camera starts when you press **Start webcam** and grant permission.
-5. Stop live sources when finished. Download results you want to keep before closing the session. Press **Ctrl+C** in the terminal to shut the server down.
+3. The launcher creates `.venv`, installs [the dependencies](requirements.txt) and starts the server. These include PyTorch, Torchvision, Ultralytics, OpenCV, FastAPI and video encoding support. Leave the terminal open.
+4. Open [Studio on this computer](http://127.0.0.1:8765/) if needed. Choose **Upload** and check for **Local · 3 detectors**. Use **Try the sample photo** as a quick check or follow the steps below.
+5. Save your results before leaving. Stop any live source, then press **Ctrl+C** in the terminal to stop the server.
 
-## First run
+## Follow the guided crossing
 
-Press **Play** on the Simulation tab to watch the crossing. The picture cuts out once for 25 frames, one second of simulated time. The bar fills as the video runs through the interruption. The picture returns automatically. **Pause** stops on the current frame. **Resume** continues from there. **Reset** takes you back to the beginning. No detector runs on the illustration.
+Choose **Simulation** from the project overview. Press **Play** for the complete interruption, or use **Step through the cut** to inspect it.
 
-Choose **Step through the cut** to inspect the same scene frame by frame. The guide pauses at the sixth missing frame. Choose **Advance one frame** and then **Restore the video**. Use See, Estimate, Hide and Return to revisit a stage. With reduced motion enabled, **Step to cut** takes you to the paused frame. **Restart the guide** restores the original example.
+| Action | Expected behaviour |
+|---|---|
+| Step through the cut | At missing frame 6, four amber boxes remain. Walker 3 has exceeded the motion limit. |
+| Advance one frame | At frame 7, all estimates expire. The last observed count is still five. |
+| Reveal people | The script draws the hidden walkers separately. The tracker receives no additional observation. |
+| Restore the video | Observations resume. **Reset** returns to the start. |
 
-For free play open **Settings**, choose an interruption and press **Play with these settings**. With a burst selected, press **Interrupt** once the walkers are moving. Select a box to follow a person, pause and step through the gap. Choose **Back to the guide** to restore the example. Recent frames appears under the video. Tracking details contains the PNG and CSV exports. **Study results** opens the saved camera results and a box matching exercise. The question mark opens help. The moon and sun switch themes.
+The script runs at 25 fps, so six steps last 0.24 s. Both held-out MOT17 scenes run at 30 fps, making six steps 0.20 s. **Study results** opens the measured results. The crossing itself uses no detector.
 
-| Tab | Input and action | What to look for |
-| --- | --- | --- |
-| Simulation | Select **Cut the video**, **Advance one frame**, then **Restore the video**. | Four estimated boxes remain at step six and none at seven. The last observed count stays at five. This scripted example uses no detector. |
-| Upload | Use **Try a real photo** from Simulation or choose a JPG or PNG. For a new upload, press **Analyse photo**. | Compare Y11 and F3 at confidence 0.25 on the same image using **Compare models** and then **Compare side by side**. Counts alone cannot establish accuracy without labels. |
-| Upload | Choose a short MP4 or WebM. H.264 MP4 is the preferred format. | Replay the tracks, inspect the gap and save the annotated video, per-frame records and run summary. |
-| Webcam | Start with Y3, Automatic, 320 px, 0.25 confidence and **No frame loss**. | Try stopping, reversing direction and leaving the frame. Check the overlay against **Matched frames**. |
-| Live feed | Use an authorized browser tab or a supported direct camera URL. | The local server processes frames. **Interrupt** simulates loss. A real connection failure can stop capture. |
+## Analyse a new video
 
-## What the crossing shows
+1. Choose **Upload → Choose a file**. Select an MP4 or WebM. Start with a 4–8 second H.264 MP4 showing walking pedestrians. Keep a copy of the original for comparison.
+2. Select **YOLO26m · Y3**. In **Settings** choose **Automatic**, **960 · study**, confidence **0.25**, **Burst · 1.00 s**, burst position **35%** and **Short estimates · B2 display rule**.
+3. Press **Done**, then **Analyse video**. Wait for scanning, processing and encoding to finish. Use **Cancel** to stop the job.
+4. Choose **Find gap**, then **Next frame** or **¼ speed**. Inspect the last observation, the first six missing steps, step seven and the return of the picture. A track may disappear early. With the display rule selected, no position should survive step seven. The held count may be stale.
+5. Save the outputs below. To compare two policies, open **Compare models**, select **Compare all estimates with filtered estimates** and choose **Compare side by side**. Inspect both views at the same timestamp.
 
-At missing frame 6, four orange boxes remain. The faster person, number 3, has exceeded the motion limit. At frame 7 the display hides every prediction. Choose **Reveal people** while the simulation is paused during a gap. It draws the scripted positions on a separate layer so you can see who is missing. The tracker, counts and exports stay unchanged. Use the person list below the player to select a box by keyboard.
+| Control | Output |
+|---|---|
+| Download MP4 | Annotated video, resized to at most 960 pixels on the longer side, without audio |
+| Download CSV | `tracks.csv` with frame, time, interruption status, track ID, box coordinates, source, raw count, last observed count and gap step. A frame can have several rows. |
+| Run summary | `summary.json` with settings, device, processed frame count, timing, missing frames and reasons for withholding estimates |
 
-The script gives each walker an identity. Real detections can miss people or assign a new track ID after a gap. Reported camera measurements come from separate experiments. The illustration runs at 25 fps, the two held-out cameras at 30 fps. Six frames therefore last 0.24 seconds in the animation and 0.20 seconds in those tests.
+**Watch saved sample video** plays a previous run. Its [CSV](samples/sample_tracks.csv) contains 58 estimates in the first six of 24 missing frames. The remaining 18 have no displayed positions. For a fresh run, use **Upload** to choose `samples/sample_original.mp4` or your own shorter clip. The full sample lasts about a minute and can take an hour or more on a CPU, so use a 4–8 second clip for a first test. This also works if the sample shortcut opens a preview without starting analysis.
 
-The findings below the player compare precision over the first six frames of one-second gaps with precision at the final missing frame. Both use all scored estimates before filtering. Open **Study results** for the curve, the precision comparisons, counting error and **Table 4**. The camera 13 section is a separate validation result.
+## Try the other inputs
 
-## Test a new walking clip
+- **Photograph.** Choose **Upload**, select a JPG or PNG, select a detector and press **Analyse photo**. Inspect the boxes and count. **Compare models → Compare side by side** runs two choices on the same photo. Different counts alone cannot establish which one is more accurate.
+- **Webcam.** Choose **Webcam**, Y3, **320 · speed**, confidence 0.25 and **No frame loss**. Press **Start webcam** and allow camera access. Try walking, stopping and turning. **Stop webcam** releases the camera.
+- **Live feed.** In the local application, choose **Live feed** and share a permitted browser tab or connect to an authorised, supported camera stream. Confirm permission and press **Start feed**. Stop the feed and screen sharing when finished. A real disconnection can stop capture. **Interrupt** simulates missing observations.
 
-Use a permitted 4–8 second clip with people moving through the middle of the recording. Keep the original on the laptop. Pause other jobs and stop the webcam before measuring speed.
+### Read the webcam correctly
 
-1. In **Upload**, press **Choose a file** and select the clip. Choose **YOLO26m · Y3**. In **Settings** choose **Automatic**, **960 · study** and confidence **0.25**.
-2. In **Settings**, select **Burst · 1.00 s**, **Burst position 35%** and **Short estimates · B2 display rule**. Click **Done**, then **Analyse video**. Wait for encoding to finish.
-3. Click **Find gap**. Use **Next frame** or **¼ speed** to inspect the last observation, the first missing steps and the return of the video. Some tracks can disappear before the sixth missing step. No filtered position should remain at step seven. The displayed count is the last observation.
-4. Save **Download MP4**, **Download CSV** and **Run summary** together. The JSON records the device, source rate, processing rate, elapsed time, lost frames and reasons for withholding boxes. CSV rows distinguish observations, estimates and unavailable positions.
-5. Open **Compare models**. Select **Compare all estimates with filtered estimates**, then **Compare side by side**. Look at the same instant on both sides. Note a timestamp where the outputs differ and one limitation, for example a missed person or an ID change. If they look the same, record that outcome too.
+**Motion assist** uses image motion to smooth the preview. Its blue dashed estimates can briefly persist after the detector misses someone. **Last boxes** displays the latest completed result over the current picture. **Matched frames** displays each result on the exact image that produced it. Use that view to assess placement. **Detector FPS** measures completed samples. A smooth camera preview can conceal processing delay.
 
-The clip is a demonstration on new input. The held-out results in the report come from the evaluation notebooks. Keep any footage and exports containing identifiable people private unless you have permission to share them.
+### Choose a model and a recovery method
 
-## Reading the webcam
+Y3 and Y11 are YOLO26m checkpoints trained with different settings. Y3 was fixed for primary tracking before the extended search. Y11 led validation AP50–95. F3 is Faster R-CNN with a MobileNetV3 Large backbone and a feature pyramid. It uses a 640-pixel short side with a 1,024-pixel cap. The YOLO size control applies only to YOLO.
 
-Motion assist is optional preview smoothing. It was outside the reported experiment. It can keep an estimated box on screen briefly after a miss. Choose **Matched frames** to review each image with its own results. For a live feed, choose a browser tab you have permission to share or enter an authorised stream address. There are no preset streams.
+| Method | Behaviour during a gap |
+|---|---|
+| B0 | Leave positions empty. |
+| B1 | Extend the last measured velocity. |
+| B2, all predictions | Show the motion model's estimates before display filtering. |
+| B2, short estimates | Require two consecutive observations immediately before the gap. Allow at most six steps and projected travel of at most one quarter of the last box height. |
+| M1 | Wait for the next observed frame and interpolate matching track IDs during replay. |
+| Freeze, Repeat and Blend | Freeze keeps boxes fixed. Repeat and Blend use substitute images for offline uploads. The study's Hold baseline keeps only a count. |
 
-| View | What is on screen |
-| --- | --- |
-| Motion assist | Blue dashed boxes marked EST use image motion between detector updates. Nearby matches take priority. During a pause, the box steadies and can adjust gradually if three detector updates agree. |
-| Last boxes | The current camera view with the latest completed boxes. They may trail movement. |
-| Matched frames | Each analyzed image with its own tracker output. Its cadence follows detector speed. |
+Green indicates an observation, dashed amber a gap estimate and red a selected track. An absent box gives no evidence that a person left. IDs can change after occlusion. Distinct IDs can overcount people. The simulator, saved replay and new uploads serve different purposes. Formal scores came from the [evaluation notebooks](../docs/notebooks.md) using Supervision ByteTrack and TrackEval. Studio uses Ultralytics ByteTrack. Its preview smoothing was outside the formal study.
 
-**Detector FPS** counts completed samples. **Round trip** includes encoding, processing and returning the sample. The camera can display more images per second than the detector analyzes. **Frames lost** counts simulated loss.
+## Troubleshooting and checks
 
-Motion assist follows up to eight boxes. With one person and a strong visual match, an estimate can bridge one missed result even when the last detected count is zero. Weak matches, fast turns or occlusion can hide a box. A red box indicates selection. Check the EST label to distinguish an estimate. The webcam PNG and CSV use the analyzed samples. During simulated gaps the separate amber gap rule takes over.
+- **No model choices.** Check the server address and the five file sizes above. A failed checkpoint verification requires the original weights. A renamed pointer still fails.
+- **Server already running.** Stop the previous session with Ctrl+C and reopen the intended launcher. The local address uses port 8765.
+- **Video does not load.** Try a short H.264 MP4. If the large sample is slow to load, use a smaller file through **Upload**. Save exports before closing the server. Temporary jobs can expire.
+- **Slow processing.** Stop other analyses, use a shorter clip or reduce the YOLO size. Record any setting change when comparing timings. The JSON end-to-end rate includes encoding and excludes upload time.
+- **Camera unavailable.** Stop other camera applications, check browser permissions and use the local launcher.
 
-## Troubleshooting
+After installation, run the model check from this directory with `.venv\Scripts\python.exe check_models.py` on Windows or `.venv/bin/python check_models.py` on macOS and Linux. It runs the included photograph through each detector on CPU. The photo has changed since the [earlier verification](VERIFICATION.md). On the current photo a CPU check at confidence 0.25 returned 12 detections for Y3, 13 for Y11 and 12 for F3. These are example outputs on an unlabelled image.
 
-- If the real input tabs say you need the full app, launch the server and use its local address. Opening `CONTINUUM.html` directly provides an offline teaching view.
-- If another copy is already using port 8765, close its terminal with Ctrl+C, launch this folder and refresh with Ctrl+F5.
-- If startup cannot find Python on Windows, check `py -3.12 --version`. If a checkpoint fails verification, extract the original ZIP again.
-- If the camera is busy, stop any other live source and check browser permission. For slow detection, try Y3 at 320 px. Use the recorded clip for frame-by-frame comparisons.
-- If a file fails to decode, try a short H.264 MP4. Download outputs before switching devices or closing the server.
-- Local operation requires no sharing service. See [optional private access](PRIVATE_MODE.md) only for a trusted second computer.
-
-## What the controls mean
-
-- **Display rule** applies the motion and six-step limits to Kalman estimates. It needs the two immediately preceding observed boxes. Multiply their center displacement by the missing step. Withhold the estimate if projected travel exceeds one quarter of the last height, or the step exceeds six. A still track can pass at step six. The rule never changes the tracker state. Live steps count processed samples. Six steps on a slow webcam can take longer than six frames of recorded video.
-- **All predictions** shows the corresponding raw B2 estimates. **B1** extends velocity. **Freeze boxes** is an extra illustration. It freezes positions. The study’s **Hold** keeps only the last observed headcount. **B0** leaves the gap empty. The last observed count is independent of all these choices. **M1** interpolates matching endpoint IDs in replay. **Repeat** and **Blend** run the detector on substitute frames for uploads. RIFE was a separate validation experiment.
-- **Distinct track IDs** can overcount people if an ID changes. Green marks an observation, dashed amber a gap estimate, dashed blue a webcam motion estimate and red the selected track. Focusing does not alter counts. A low number of displayed boxes does not mean the area has cleared.
-- **Raw predictions** and **shown boxes** can differ only when a filter applies. The JSON export records how many were withheld for unavailable history, too much motion or the window ending. CSV coordinates refer to the rendered frame. Video analysis time excludes encoding. The JSON end-to-end rate includes encoding and excludes upload time. Simulated gaps skip the detector in B2, so reported throughput can rise when more frames are hidden.
-- **Input modes** have independent sessions in one open tab. Background processing competes for compute time. Stop controls on other pages release the camera or tab share. Refreshing ends the browser session. Video jobs are temporary and older exports can expire.
-- **Model defaults** are Y3 for tracking, Y11 as the validation AP leader and F3 as the strongest trained Faster R-CNN. F3 uses 640/1024. Automatic hardware selection tries CUDA and can try Apple MPS for YOLO. Select CPU if needed. Short clips are resized to at most 960 pixels on the long side and exported without audio. The tracking implementation is Ultralytics ByteTrack with a 90-step buffer. The research evaluation used a different tracker setup. The display rule is shared, but results from uploads must not replace the locked evaluation.
-- **Results** are separate from uploads. The embedded 30-point curves use pooled Y3 offsets for 30-frame gaps from Notebook 04. The report contains the detection AP table from Notebook 04B.
-
-## How the software fits together
-
-Studio.html preserves independent pages. CONTINUUM.html draws the simulation and browser controls. server.py accepts local uploads and WebSocket frames. models.py loads only the verified checkpoints. recovery.py advances ByteTrack and display_rule.py filters the locations. video_job.py applies a mask, writes a row for every frame and exports the results. team_access.py restricts optional team access. A missing timestamp sends no observation. An observed frame with no people sends an empty detection list.
-
-## Checks
-
-Use the launcher’s Python. On Windows use .venv\Scripts\python.exe. On macOS or Linux use .venv/bin/python. Run each file separately from this folder.
-
-- check.py, check_recovery.py and check_display.py check geometry, tracking, interpolation, eligibility and the motion boundary.
-- check_models.py runs the supplied bus.jpg on all three checkpoints. measure.py runs two warm-ups and five timed detector calls per model with three CPU threads. The measurements in verification/ were made on a separate Linux machine. Repeat on the presentation computer.
-- test_service.py and check_team.py exercise the HTTP and socket contracts with simulated data. Install the optional httpx test dependency first with the same Python and `-m pip install httpx`.
-
-See VERIFICATION.md for the original project’s checks and verification/README.md for additional tests and limitations. The sample photo is the original Ultralytics bus.jpg supplied with the project. The interface embeds DM Sans under the SIL Open Font License. Its copyright and license are included in CONTINUUM.html.
-
-
-## Project overview inside the Simulation
-
-The Simulation page now begins with an interactive **What is CONTINUUM?** overview. It introduces the research question and six stages: video input, pedestrian detection, ByteTrack tracking, simulated frame loss, recovery methods, and the reliability-aware display decision. Select any stage to read its explanation. This educational section does not change the detector, tracker, recovery, or scoring code.
-
-The guided crossing below remains an illustrative scripted simulation; it does not execute a detector. Real inference is available through the local application when the required checkpoints are present in `weights/`.
-
-### Required model checkpoints
-
-The review archive used to prepare this updated version did not contain model weights. To enable all real-inference detector choices, place the original verified files in `weights/`:
-
-- `Y3.pt`
-- `Y11.pt`
-- `F3.pth`
-
-The server validates their expected SHA-256 fingerprints before loading them. Do not rename, modify, or substitute checkpoints. Without these files, the offline Simulation and its project overview remain available, but real video inference cannot run.
-MODEL WEIGHTS: Keep one complete weights folder (Y3.pt, Y11.pt, F3.pth) in any sibling CONTINUUM project folder. New releases automatically reuse it, so you do not need to copy the large model files into every update.
+For additional checks, the same interpreter can run `check.py`, `check_recovery.py` and `check_display.py`. See [prototype measurements](verification/README.md) and [optional private access](PRIVATE_MODE.md). The interface includes DM Sans under the SIL Open Font License. Its copyright and licence appear in `CONTINUUM.html`.
